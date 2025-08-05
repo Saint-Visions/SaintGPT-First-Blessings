@@ -122,7 +122,11 @@ export default function ExportedDesign() {
         </button>
 
         {/* Microsoft Sign In */}
-        <button className="absolute left-[580px] top-[608px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors">
+        <button
+          onClick={() => handleOAuthSignIn('microsoft')}
+          disabled={isLoading}
+          className="absolute left-[580px] top-[608px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none">
             <path d="M16.5 16.5H4.5L4.5 4.5L16.5 4.5V16.5Z" fill="#FF5722"/>
             <path d="M31.5 16.5H19.5V4.5L31.5 4.5V16.5Z" fill="#4CAF50"/>

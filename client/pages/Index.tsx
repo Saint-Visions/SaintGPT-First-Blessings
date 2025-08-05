@@ -49,6 +49,6 @@ export default function Index() {
     );
   }
 
-  // Show test component first to verify React is working
-  return <TestComponent />;
+  // Show your Builder.io exported design for login
+  return <ExportedDesign />;
 }

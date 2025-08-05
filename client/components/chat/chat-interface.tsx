@@ -1,54 +1,19 @@
 import React, { useState } from 'react';
+import { useChat } from '@/hooks/use-chat';
 
 interface ChatInterfaceProps {
   onBackToLanding: () => void;
 }
 
 export function ChatInterface({ onBackToLanding }: ChatInterfaceProps) {
-  const [messages, setMessages] = useState([
-    {
-      id: 1,
-      type: 'user',
-      content: 'Write an email for leave.',
-      avatar: 'https://api.builder.io/api/v1/image/assets/TEMP/8a526cb741cf0ef5f3cfa582ae2dcc9add461468?width=72'
-    },
-    {
-      id: 2,
-      type: 'assistant',
-      content: `Subject: Leave Request for [Your Name]
-
-Dear [Recipient's Name],
-
-I hope this email finds you well. I am writing to request a leave of absence from work for [start date] to [end date]. The purpose of my leave is [briefly explain the reason for your leave, such as personal reasons, medical treatment, family event, etc.].
-
-I understand the importance of my responsibilities at work and will ensure a smooth transition during my absence. I will [mention how you plan to handle your workload during your absence, such as delegating tasks, providing instructions to colleagues, or any other relevant information].
-
-I have attached the necessary documentation to support my leave request, including [if applicable, attach any medical certificates, travel itineraries, or other relevant documents]. I will make myself available for any urgent matters that may require my attention during my leave, and you can reach me via email at [your email address] or by phone at [your phone number].
-
-I kindly request your approval for this leave, and I am open to discussing any further details or arrangements that may be required during my absence. Please let me know the procedure for submitting the formal leave request, if any.
-
-I apologize for any inconvenience this may cause and will do my best to minimize any disruption to the team's workflow. Thank you for your understanding and consideration of my request.
-
-I look forward to your positive response, and I will ensure that all pending tasks are completed or handed over before my leave begins.
-
-Sincerely,
-[Your Name] [Your Employee ID, if applicable] [Your Contact Information]`,
-      avatar: 'https://api.builder.io/api/v1/image/assets/TEMP/5a58279621215dbe35176e241cc83efdc946c58d?width=72'
-    }
-  ]);
-
+  const { messages, isLoading, sendMessage } = useChat();
   const [inputValue, setInputValue] = useState('');
 
-  const handleSendMessage = () => {
-    if (inputValue.trim()) {
-      const newMessage = {
-        id: messages.length + 1,
-        type: 'user' as const,
-        content: inputValue,
-        avatar: 'https://api.builder.io/api/v1/image/assets/TEMP/8a526cb741cf0ef5f3cfa582ae2dcc9add461468?width=72'
-      };
-      setMessages([...messages, newMessage]);
+  const handleSendMessage = async () => {
+    if (inputValue.trim() && !isLoading) {
+      const messageContent = inputValue;
       setInputValue('');
+      await sendMessage(messageContent);
     }
   };
 

@@ -59,6 +59,29 @@ export default function ExportedDesign() {
     );
   }
 
+  if (error) {
+    return (
+      <div className="min-h-screen bg-[#0F0F0F] flex items-center justify-center p-4">
+        <div className="text-center max-w-md">
+          <div className="text-red-400 text-xl mb-4">Builder.io Connection Error</div>
+          <div className="text-white mb-4">{error}</div>
+          <div className="text-gray-400 text-sm">
+            Project ID: {PROJECT_ID}<br/>
+            API Key: {API_KEY.substring(0, 8)}...
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!content) {
+    return (
+      <div className="min-h-screen bg-[#0F0F0F] flex items-center justify-center">
+        <div className="text-white text-xl">No content found in your Builder.io project</div>
+      </div>
+    );
+  }
+
   return (
     <BuilderComponent
       model="page"

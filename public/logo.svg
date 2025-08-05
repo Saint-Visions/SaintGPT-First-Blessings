@@ -1,0 +1,58 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle with gradient -->
+  <defs>
+    <radialGradient id="backgroundGradient" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#128455;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0A5A3A;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF09C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFE066;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Main background -->
+  <circle cx="256" cy="256" r="240" fill="url(#backgroundGradient)" stroke="#FFF09C" stroke-width="8"/>
+  
+  <!-- Chat bubble representing AI conversation -->
+  <path d="M150 180c0-30 25-55 55-55h102c30 0 55 25 55 55v60c0 30-25 55-55 55h-70l-30 25v-25h-2c-30 0-55-25-55-55v-60z" 
+        fill="#FFF09C" 
+        stroke="#128455" 
+        stroke-width="4"/>
+  
+  <!-- AI brain pattern inside chat bubble -->
+  <circle cx="220" cy="210" r="8" fill="#128455"/>
+  <circle cx="256" cy="210" r="8" fill="#128455"/>
+  <circle cx="292" cy="210" r="8" fill="#128455"/>
+  
+  <!-- Connected dots representing neural network -->
+  <line x1="220" y1="210" x2="256" y2="210" stroke="#128455" stroke-width="2"/>
+  <line x1="256" y1="210" x2="292" y2="210" stroke="#128455" stroke-width="2"/>
+  <line x1="238" y1="225" x2="274" y2="225" stroke="#128455" stroke-width="2"/>
+  <circle cx="238" cy="225" r="6" fill="#128455"/>
+  <circle cx="274" cy="225" r="6" fill="#128455"/>
+  
+  <!-- Cooking utensil (spoon) representing cooking knowledge -->
+  <path d="M320 300c0-15 12-27 27-27s27 12 27 27v60c0 8-6 14-14 14h-26c-8 0-14-6-14-14v-60z" 
+        fill="#FFF09C" 
+        stroke="#128455" 
+        stroke-width="3"/>
+  <ellipse cx="347" cy="290" rx="12" ry="8" fill="#FFF09C" stroke="#128455" stroke-width="3"/>
+  
+  <!-- Knowledge book -->
+  <rect x="180" y="300" width="40" height="60" rx="4" fill="#FFF09C" stroke="#128455" stroke-width="3"/>
+  <line x1="185" y1="315" x2="215" y2="315" stroke="#128455" stroke-width="2"/>
+  <line x1="185" y1="325" x2="215" y2="325" stroke="#128455" stroke-width="2"/>
+  <line x1="185" y1="335" x2="210" y2="335" stroke="#128455" stroke-width="2"/>
+  
+  <!-- Main brand text -->
+  <text x="256" y="420" text-anchor="middle" fill="url(#textGradient)" 
+        font-family="Arial, sans-serif" font-size="36" font-weight="bold">SaintVisionAI</text>
+  <text x="256" y="450" text-anchor="middle" fill="#FFF09C" 
+        font-family="Arial, sans-serif" font-size="18" font-weight="normal">Cookin' Knowledge</text>
+  
+  <!-- Decorative stars -->
+  <path d="M100 120l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="#FFF09C"/>
+  <path d="M400 380l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" fill="#FFF09C"/>
+  <path d="M120 380l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" fill="#FFF09C"/>
+</svg>

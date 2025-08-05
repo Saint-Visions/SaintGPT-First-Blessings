@@ -1,13 +1,11 @@
 import { useState, useEffect } from "react";
-import { LoginScreen } from "@/components/auth/login-screen";
-import { SignupScreen } from "@/components/auth/signup-screen";
-import { LandingPage } from "@/components/chat/landing-page";
-import { ChatInterface } from "@/components/chat/chat-interface";
+import ExportedDesign from "@/components/builder/exported-design";
 import { useAuth } from "@/hooks/use-auth";
 
 export default function Index() {
-  const [currentScreen, setCurrentScreen] = useState<'login' | 'signup' | 'landing' | 'chat'>('login');
-  const { user, isLoading } = useAuth();
+  const { user, isLoading, signIn, signInWithEmail } = useAuth();
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Show loading with your exact design
   if (isLoading) {
@@ -26,24 +24,30 @@ export default function Index() {
     );
   }
 
-  // If no user, show auth screens
-  if (!user) {
-    if (currentScreen === 'login') {
-      return <LoginScreen onSwitchToSignup={() => setCurrentScreen('signup')} />;
-    }
-    if (currentScreen === 'signup') {
-      return <SignupScreen onSwitchToLogin={() => setCurrentScreen('login')} />;
-    }
+  // If user is logged in, show success or redirect to app
+  if (user) {
+    return (
+      <div className="min-h-screen bg-[#0F0F0F] flex items-center justify-center">
+        <div className="text-center">
+          <img
+            className="w-[100px] h-[100px] mx-auto mb-6 rounded-[10px]"
+            src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=200"
+            alt="SaintVisionAI"
+          />
+          <div className="text-[32px] font-bold text-[#FFF09C] font-['Helvetica'] mb-4">Welcome to SaintGPT!</div>
+          <div className="text-[18px] font-normal text-white font-['Inter'] mb-2">Hello, {user.name || user.email}!</div>
+          <div className="text-[14px] font-normal text-[#FFF09C] font-['Karma'] opacity-66 mb-8">Ready to start cooking knowledge?</div>
+          <button
+            onClick={() => window.location.href = '/chat'}
+            className="px-8 py-3 bg-[#128455] text-white rounded-lg font-['Helvetica'] text-[16px] hover:bg-[#0f6d46] transition-colors"
+          >
+            Start Chatting
+          </button>
+        </div>
+      </div>
+    );
   }
 
-  // If user is logged in, show main app - start with landing page
-  if (user && currentScreen === 'login') {
-    setCurrentScreen('landing');
-  }
-
-  if (currentScreen === 'chat') {
-    return <ChatInterface onBackToLanding={() => setCurrentScreen('landing')} />;
-  }
-
-  return <LandingPage onStartChat={() => setCurrentScreen('chat')} />;
+  // Show your Builder.io exported design for login
+  return <ExportedDesign />;
 }

@@ -105,7 +105,11 @@ export default function ExportedDesign() {
         </div>
 
         {/* Google Sign In */}
-        <button className="absolute left-[580px] top-[548px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors">
+        <button
+          onClick={() => handleOAuthSignIn('google')}
+          disabled={isLoading}
+          className="absolute left-[580px] top-[548px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none">
             <path d="M32.7083 15.0623H31.5V15H18V21H26.4773C25.2405 24.4928 21.9172 27 18 27C13.0297 27 9 22.9702 9 18C9 13.0297 13.0297 9 18 9C20.2943 9 22.3815 9.8655 23.9708 11.2792L28.2135 7.0365C25.5345 4.53975 21.951 3 18 3C9.71625 3 3 9.71625 3 18C3 26.2838 9.71625 33 18 33C26.2838 33 33 26.2838 33 18C33 16.9943 32.8965 16.0125 32.7083 15.0623Z" fill="#FFC107"/>
             <path d="M4.72951 11.0182L9.65776 14.6325C10.9913 11.331 14.2208 9 18 9C20.2943 9 22.3815 9.8655 23.9708 11.2792L28.2135 7.0365C25.5345 4.53975 21.951 3 18 3C12.2385 3 7.24201 6.25275 4.72951 11.0182Z" fill="#FF3D00"/>

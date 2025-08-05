@@ -1,6 +1,36 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function ExportedDesign() {
+  const [email, setEmail] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [showSignup, setShowSignup] = useState(false);
+  const { signIn, signInWithEmail } = useAuth();
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    setIsLoading(true);
+    try {
+      await signInWithEmail(email);
+    } catch (error) {
+      console.error('Error signing in:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleOAuthSignIn = async (provider: 'google' | 'microsoft' | 'apple') => {
+    setIsLoading(true);
+    try {
+      await signIn(provider);
+    } catch (error) {
+      console.error('Error signing in:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   return (
     <div className="min-h-screen bg-[#0F0F0F] relative overflow-hidden">
       {/* Login Screen Frame */}

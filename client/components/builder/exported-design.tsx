@@ -1,349 +1,5 @@
 import React, { useState } from "react";
-import styled from "styled-components";
 import { useAuth } from '@/hooks/use-auth';
-
-const StyledWelcomebackspan = styled.span`
-  color: #FFF09C;
-  font-size: 39px;
-  font-family: Helvetica;
-  font-weight: 700;
-  line-height: 46.80px;
-  word-wrap: break-word;
-`;
-
-const StyledContinuespan = styled.span`
-  color: var(--Color-Text-neutral, white);
-  font-size: 20px;
-  font-family: Helvetica;
-  font-weight: 400;
-  line-height: 24px;
-  word-wrap: break-word;
-`;
-
-const StyledDonthaveanaccountspan = styled.span`
-  color: var(--Color-Text-neutral, white);
-  font-size: 13px;
-  font-family: Allerta;
-  font-weight: 400;
-  line-height: 15.60px;
-  word-wrap: break-word;
-`;
-
-const StyledSignupspan = styled.span`
-  color: var(--Color-Surface-accent, #128455);
-  font-size: 13px;
-  font-family: Allerta;
-  font-weight: 400;
-  line-height: 15.60px;
-  word-wrap: break-word;
-`;
-
-const StyledOrspan = styled.span`
-  color: #03A9F4;
-  font-size: 16px;
-  font-family: Helvetica;
-  font-weight: 400;
-  line-height: 19.20px;
-  word-wrap: break-word;
-`;
-
-const StyledLine1 = styled.div`
-  width: 150px;
-  height: 0px;
-  left: 150px;
-  top: 0px;
-  position: absolute;
-  transform: rotate(180deg);
-  transform-origin: top left;
-  outline: 1px #03A9F4 solid;
-  outline-offset: -0.50px;
-`;
-
-const StyledLine2 = styled.div`
-  width: 150px;
-  height: 0px;
-  left: 352px;
-  top: 0px;
-  position: absolute;
-  transform: rotate(180deg);
-  transform-origin: top left;
-  outline: 1px #03A9F4 solid;
-  outline-offset: -0.50px;
-`;
-
-const StyledContinuewithgooglespan = styled.span`
-  color: var(--Color-Text-neutral, white);
-  font-size: 16px;
-  font-family: Helvetica;
-  font-weight: 400;
-  line-height: 19.20px;
-  word-wrap: break-word;
-`;
-
-const StyledTitle = styled.div`
-  width: 352px;
-  height: 62px;
-  left: 580px;
-  top: 209px;
-  position: absolute;
-`;
-
-const StyledButton = styled.button`
-  width: 352px;
-  height: 52px;
-  padding-left: 130px;
-  padding-right: 130px;
-  padding-top: 13px;
-  padding-bottom: 13px;
-  left: 580px;
-  top: 381px;
-  position: absolute;
-  background: var(--Color-Surface-accent, #128455);
-  overflow: hidden;
-  border-radius: 4px;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  display: inline-flex;
-`;
-
-const StyledTextBox = styled.input`
-  width: 352px;
-  height: 52px;
-  padding-left: 16px;
-  padding-right: 16px;
-  padding-top: 13px;
-  padding-bottom: 13px;
-  left: 580px;
-  top: 300px;
-  position: absolute;
-  overflow: hidden;
-  border-radius: 4px;
-  outline: 1px white solid;
-  outline-offset: -1px;
-  background: transparent;
-  color: white;
-  border: none;
-  font-size: 20px;
-  font-family: Helvetica;
-  
-  &::placeholder {
-    color: rgba(255, 255, 255, 0.7);
-  }
-`;
-
-const StyledTextButton = styled.button`
-  width: 45px;
-  height: 16px;
-  position: relative;
-  background: none;
-  border: none;
-  cursor: pointer;
-`;
-
-const StyledSeperator = styled.div`
-  width: 352px;
-  height: 38px;
-  left: 579px;
-  top: 494px;
-  position: absolute;
-`;
-
-const StyledSignup = styled.div`
-  left: 649.50px;
-  top: 449px;
-  position: absolute;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 14px;
-  display: inline-flex;
-`;
-
-const StyledImageButton = styled.button`
-  width: 352px;
-  height: 52px;
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  left: 580px;
-  top: 548px;
-  position: absolute;
-  overflow: hidden;
-  border-radius: 4px;
-  outline: 1px var(--Color-Border-light, #ACACB1) solid;
-  outline-offset: -1px;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
-  display: inline-flex;
-  background: transparent;
-  cursor: pointer;
-`;
-
-const StyledImageButton01 = styled.button`
-  width: 352px;
-  height: 52px;
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  left: 580px;
-  top: 608px;
-  position: absolute;
-  overflow: hidden;
-  border-radius: 4px;
-  outline: 1px var(--Color-Border-light, #ACACB1) solid;
-  outline-offset: -1px;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
-  display: inline-flex;
-  background: transparent;
-  cursor: pointer;
-`;
-
-const StyledImageButton02 = styled.button`
-  width: 352px;
-  height: 52px;
-  padding-left: 10px;
-  padding-right: 10px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  left: 580px;
-  top: 668px;
-  position: absolute;
-  overflow: hidden;
-  border-radius: 4px;
-  outline: 1px var(--Color-Border-light, #ACACB1) solid;
-  outline-offset: -1px;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
-  display: inline-flex;
-  background: transparent;
-  cursor: pointer;
-`;
-
-const StyledLogin = styled.div`
-  width: 1512px;
-  height: 982px;
-  left: 0px;
-  top: 0px;
-  position: relative;
-  overflow: hidden;
-  background: #0F0F0F;
-`;
-
-const StyledIconGoogle = styled.div`
-  width: 36px;
-  height: 36px;
-  position: relative;
-  overflow: hidden;
-`;
-
-const StyledIconMicrosoft = styled.div`
-  width: 36px;
-  height: 36px;
-  position: relative;
-  overflow: hidden;
-`;
-
-const StyledIconApple = styled.div`
-  width: 36px;
-  height: 36px;
-  position: relative;
-  overflow: hidden;
-`;
-
-const StyledVector = styled.div`
-  width: 30px;
-  height: 30px;
-  left: 3px;
-  top: 3px;
-  position: absolute;
-  background: #FFC107;
-`;
-
-const StyledVector01 = styled.div`
-  width: 23.48px;
-  height: 11.63px;
-  left: 4.73px;
-  top: 3px;
-  position: absolute;
-  background: #FF3D00;
-`;
-
-const StyledVector02 = styled.div`
-  width: 23.41px;
-  height: 11.96px;
-  left: 4.65px;
-  top: 21.04px;
-  position: absolute;
-  background: #4CAF50;
-`;
-
-const StyledVector03 = styled.div`
-  width: 15px;
-  height: 14.12px;
-  left: 18px;
-  top: 15px;
-  position: absolute;
-  background: #1976D2;
-`;
-
-const StyledVector04 = styled.div`
-  width: 12px;
-  height: 12px;
-  left: 16.50px;
-  top: 16.50px;
-  position: absolute;
-  transform: rotate(-180deg);
-  transform-origin: top left;
-  background: #FF5722;
-`;
-
-const StyledVector05 = styled.div`
-  width: 12px;
-  height: 12px;
-  left: 31.50px;
-  top: 16.50px;
-  position: absolute;
-  transform: rotate(-180deg);
-  transform-origin: top left;
-  background: #4CAF50;
-`;
-
-const StyledVector06 = styled.div`
-  width: 12px;
-  height: 12px;
-  left: 31.50px;
-  top: 31.50px;
-  position: absolute;
-  transform: rotate(-180deg);
-  transform-origin: top left;
-  background: #FFC107;
-`;
-
-const StyledVector07 = styled.div`
-  width: 12px;
-  height: 12px;
-  left: 16.50px;
-  top: 31.50px;
-  position: absolute;
-  transform: rotate(-180deg);
-  transform-origin: top left;
-  background: #03A9F4;
-`;
-
-const StyledVector08 = styled.div`
-  width: 28.46px;
-  height: 33.12px;
-  left: 3.60px;
-  top: 0.72px;
-  position: absolute;
-  background: black;
-`;
 
 export default function ExportedDesign() {
   const [email, setEmail] = useState('');
@@ -376,65 +32,118 @@ export default function ExportedDesign() {
   };
 
   return (
-    <StyledLogin>
-      <StyledTitle>
-        <StyledWelcomebackspan>Saint-GPT</StyledWelcomebackspan>
-      </StyledTitle>
-      
-      <form onSubmit={handleEmailSubmit}>
-        <StyledTextBox
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email address"
-          required
-          disabled={isLoading}
+    <div className="w-full h-screen bg-[#0F0F0F] relative overflow-hidden">
+      {/* Main login container positioned exactly like your Figma design */}
+      <div className="absolute" style={{ left: '580px', top: '209px', width: '352px' }}>
+        {/* Saint-GPT Title */}
+        <h1 className="text-[#FFF09C] text-[39px] font-bold leading-[46.8px] font-['Helvetica'] mb-[91px]">
+          Saint-GPT
+        </h1>
+
+        {/* Email Input */}
+        <form onSubmit={handleEmailSubmit}>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Email address"
+            required
+            disabled={isLoading}
+            className="w-[352px] h-[52px] px-4 py-[13px] mb-[81px] bg-transparent border border-white rounded text-white text-[20px] font-['Helvetica'] placeholder:text-white/70 outline-none focus:border-[#FFF09C] transition-colors"
+          />
+          
+          {/* Continue Button */}
+          <button 
+            type="submit"
+            disabled={isLoading || !email.trim()}
+            className="w-[352px] h-[52px] bg-[#128455] text-white text-[20px] font-['Helvetica'] rounded hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mb-[68px]"
+          >
+            {isLoading ? 'Sending...' : 'Continue'}
+          </button>
+        </form>
+
+        {/* Sign up link */}
+        <div className="flex items-center gap-[14px] mb-[45px]">
+          <span className="text-white text-[13px] font-['Allerta'] leading-[15.6px]">
+            Don't have an account?
+          </span>
+          <button className="text-[#128455] text-[13px] font-['Allerta'] leading-[15.6px] hover:underline">
+            Sign up
+          </button>
+        </div>
+
+        {/* OR Separator */}
+        <div className="relative flex items-center justify-center mb-[54px] h-[38px]">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-[150px] h-0 border-t border-[#03A9F4]"></div>
+            <div className="flex-1"></div>
+            <div className="w-[150px] h-0 border-t border-[#03A9F4]"></div>
+          </div>
+          <div className="relative bg-[#0F0F0F] px-4 text-[#03A9F4] text-[16px] font-['Helvetica'] leading-[19.2px]">
+            OR
+          </div>
+        </div>
+
+        {/* OAuth Buttons */}
+        <div className="space-y-[8px]">
+          {/* Google Sign In */}
+          <button 
+            onClick={() => handleOAuthSignIn('google')}
+            disabled={isLoading}
+            className="w-[352px] h-[52px] flex items-center gap-3 px-[10px] py-2 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <div className="w-9 h-9 relative overflow-hidden">
+              <div className="w-[30px] h-[30px] absolute left-[3px] top-[3px] bg-[#FFC107]"></div>
+              <div className="w-[23.48px] h-[11.63px] absolute left-[4.73px] top-[3px] bg-[#FF3D00]"></div>
+              <div className="w-[23.41px] h-[11.96px] absolute left-[4.65px] top-[21.04px] bg-[#4CAF50]"></div>
+              <div className="w-[15px] h-[14.12px] absolute left-[18px] top-[15px] bg-[#1976D2]"></div>
+            </div>
+            <span className="text-white text-[16px] font-['Helvetica'] leading-[19.2px]">
+              Continue with Google
+            </span>
+          </button>
+
+          {/* Microsoft Sign In */}
+          <button 
+            onClick={() => handleOAuthSignIn('microsoft')}
+            disabled={isLoading}
+            className="w-[352px] h-[52px] flex items-center gap-3 px-[10px] py-2 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <div className="w-9 h-9 relative overflow-hidden">
+              <div className="w-3 h-3 absolute left-[16.5px] top-[16.5px] bg-[#FF5722] transform rotate-180 origin-top-left"></div>
+              <div className="w-3 h-3 absolute left-[31.5px] top-[16.5px] bg-[#4CAF50] transform rotate-180 origin-top-left"></div>
+              <div className="w-3 h-3 absolute left-[31.5px] top-[31.5px] bg-[#FFC107] transform rotate-180 origin-top-left"></div>
+              <div className="w-3 h-3 absolute left-[16.5px] top-[31.5px] bg-[#03A9F4] transform rotate-180 origin-top-left"></div>
+            </div>
+            <span className="text-white text-[16px] font-['Helvetica'] leading-[19.2px]">
+              Continue with Microsoft Account
+            </span>
+          </button>
+
+          {/* Apple Sign In */}
+          <button 
+            onClick={() => handleOAuthSignIn('apple')}
+            disabled={isLoading}
+            className="w-[352px] h-[52px] flex items-center gap-3 px-[10px] py-2 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <div className="w-9 h-9 relative overflow-hidden">
+              <div className="w-[28.46px] h-[33.12px] absolute left-[3.6px] top-[0.72px] bg-black"></div>
+            </div>
+            <span className="text-white text-[16px] font-['Helvetica'] leading-[19.2px]">
+              Continue with Apple
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* SaintVisionAI Logo - positioned like in your design */}
+      <div className="absolute left-[735px] top-[36px]">
+        <img 
+          src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F81cc0199edc646c4859de5b5149be61b?format=webp&width=800" 
+          alt="SaintVisionAI" 
+          className="w-[41px] h-[41px] rounded-[10px] shadow-lg"
         />
-        
-        <StyledButton type="submit" disabled={isLoading || !email.trim()}>
-          <StyledContinuespan>{isLoading ? 'Sending...' : 'Continue'}</StyledContinuespan>
-        </StyledButton>
-      </form>
-
-      <StyledSignup>
-        <StyledDonthaveanaccountspan>Don't have an account?</StyledDonthaveanaccountspan>
-        <StyledTextButton>
-          <StyledSignupspan>Sign up</StyledSignupspan>
-        </StyledTextButton>
-      </StyledSignup>
-
-      <StyledSeperator>
-        <StyledOrspan>OR</StyledOrspan>
-        <StyledLine1 />
-        <StyledLine2 />
-      </StyledSeperator>
-
-      <StyledImageButton onClick={() => handleOAuthSignIn('google')} disabled={isLoading}>
-        <StyledIconGoogle>
-          <StyledVector />
-          <StyledVector01 />
-          <StyledVector02 />
-          <StyledVector03 />
-        </StyledIconGoogle>
-        <StyledContinuewithgooglespan>Continue with Google</StyledContinuewithgooglespan>
-      </StyledImageButton>
-
-      <StyledImageButton01 onClick={() => handleOAuthSignIn('microsoft')} disabled={isLoading}>
-        <StyledIconMicrosoft>
-          <StyledVector04 />
-          <StyledVector05 />
-          <StyledVector06 />
-          <StyledVector07 />
-        </StyledIconMicrosoft>
-        <StyledContinuewithgooglespan>Continue with Microsoft Account</StyledContinuewithgooglespan>
-      </StyledImageButton01>
-
-      <StyledImageButton02 onClick={() => handleOAuthSignIn('apple')} disabled={isLoading}>
-        <StyledIconApple>
-          <StyledVector08 />
-        </StyledIconApple>
-        <StyledContinuewithgooglespan>Continue with Apple</StyledContinuewithgooglespan>
-      </StyledImageButton02>
-    </StyledLogin>
+      </div>
+    </div>
   );
 }

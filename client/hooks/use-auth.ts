@@ -76,6 +76,10 @@ export function useAuth(): AuthState {
   }, []);
 
   const signIn = async (provider: 'google' | 'microsoft' | 'apple') => {
+    if (!supabase) {
+      console.warn('Supabase not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.');
+      return;
+    }
     const { error } = await supabase.auth.signInWithOAuth({
       provider: provider === 'microsoft' ? 'azure' : provider,
       options: {
@@ -86,6 +90,10 @@ export function useAuth(): AuthState {
   };
 
   const signInWithEmail = async (email: string) => {
+    if (!supabase) {
+      console.warn('Supabase not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.');
+      return;
+    }
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
@@ -96,6 +104,10 @@ export function useAuth(): AuthState {
   };
 
   const signOut = async () => {
+    if (!supabase) {
+      console.warn('Supabase not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.');
+      return;
+    }
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
   };

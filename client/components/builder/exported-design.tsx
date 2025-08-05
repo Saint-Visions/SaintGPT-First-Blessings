@@ -18,26 +18,52 @@ export default function ExportedDesign() {
       try {
         console.log('Fetching Builder.io content...');
 
-        // Try direct API call first
-        const response = await fetch(`https://cdn.builder.io/api/v3/content/page?apiKey=${API_KEY}&limit=1&cachebust=true`, {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-          }
-        });
+        // Try different content models that Figma exports might use
+        const models = ['page', 'component', 'data', 'symbol'];
+        let foundContent = null;
 
-        if (response.ok) {
-          const data = await response.json();
-          console.log('Builder.io API response:', data);
+        for (const model of models) {
+          try {
+            console.log(`Trying model: ${model}`);
+            const response = await fetch(`https://cdn.builder.io/api/v3/content/${model}?apiKey=${API_KEY}&limit=10&cachebust=true`, {
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json',
+              }
+            });
 
-          if (data.results && data.results.length > 0) {
-            setContent(data.results[0]);
-          } else {
-            console.log('No content found in Builder.io project');
-            setError('No content found in your Builder.io project');
+            if (response.ok) {
+              const data = await response.json();
+              console.log(`${model} API response:`, data);
+
+              if (data.results && data.results.length > 0) {
+                foundContent = data.results[0];
+                console.log(`Found content in ${model} model:`, foundContent);
+                break;
+              }
+            }
+          } catch (modelErr) {
+            console.log(`Error with ${model} model:`, modelErr);
           }
+        }
+
+        if (foundContent) {
+          setContent(foundContent);
         } else {
-          throw new Error(`API call failed: ${response.status} ${response.statusText}`);
+          // Try getting ALL content to see what's available
+          const allResponse = await fetch(`https://cdn.builder.io/api/v1/query/${API_KEY}/page?limit=20&cachebust=true`);
+          if (allResponse.ok) {
+            const allData = await allResponse.json();
+            console.log('All available content:', allData);
+
+            if (allData && allData.length > 0) {
+              setContent(allData[0]);
+            } else {
+              setError('Your Figma export may still be processing. Try refreshing in a few moments.');
+            }
+          } else {
+            setError('Could not access your Builder.io project. Please check your API key.');
+          }
         }
 
         setLoading(false);

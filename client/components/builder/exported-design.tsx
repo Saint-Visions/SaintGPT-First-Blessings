@@ -139,7 +139,11 @@ export default function ExportedDesign() {
         </button>
 
         {/* Apple Sign In */}
-        <button className="absolute left-[580px] top-[668px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors">
+        <button
+          onClick={() => handleOAuthSignIn('apple')}
+          disabled={isLoading}
+          className="absolute left-[580px] top-[668px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none">
             <path d="M32.0597 25.02C31.2834 26.7441 30.9094 27.5147 29.9109 29.0362C28.5131 31.1625 26.5416 33.8175 24.1059 33.8344C21.9375 33.8541 21.3778 32.4197 18.4331 32.445C15.4913 32.4591 14.8781 33.8625 12.7069 33.84C10.2684 33.8175 8.40375 31.4269 7.00594 29.3034C3.09656 23.3494 2.68312 16.3688 5.09906 12.6563C6.80906 10.0238 9.51188 8.47688 12.0516 8.47688C14.6391 8.47688 16.2647 9.89719 18.4022 9.89719C20.4778 9.89719 21.7406 8.47406 24.7331 8.47406C26.9944 8.47406 29.385 9.70594 31.095 11.8322C25.5037 14.8978 26.4122 22.8825 32.0597 25.02ZM22.4606 6.0975C23.5491 4.69969 24.3759 2.72813 24.075 0.720001C22.3003 0.840939 20.2247 1.97438 19.0125 3.4425C17.9128 4.78125 17.0016 6.76688 17.3559 8.68781C19.2937 8.74969 21.2991 7.59375 22.4606 6.0975Z" fill="black"/>
           </svg>

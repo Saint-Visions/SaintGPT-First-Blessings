@@ -32,9 +32,9 @@ export default function ExportedDesign() {
     }
   };
   return (
-    <div className="min-h-screen bg-[#0F0F0F] relative overflow-hidden">
+    <div className="min-h-screen w-full bg-[#0F0F0F] flex items-center justify-center overflow-hidden">
       {/* Login Screen Frame */}
-      <div className="w-[1512px] h-[982px] relative mx-auto border border-[#FFF09C66] bg-cover bg-center" 
+      <div className="w-full max-w-[1512px] h-screen max-h-[982px] relative border border-[#FFF09C66] bg-cover bg-center"
            style={{
              backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F531d109ac8d04acaafa185dbc8d3f1a0?format=webp&width=800')"
            }}>

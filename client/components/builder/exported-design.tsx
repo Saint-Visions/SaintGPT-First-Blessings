@@ -56,20 +56,30 @@ export default function ExportedDesign() {
         </div>
 
         {/* Email Input */}
-        <div className="absolute left-[580px] top-[300px] w-[352px] h-[52px] flex items-center px-4 gap-[10px] rounded border border-white">
-          <input
-            type="email"
-            placeholder="Email address"
-            className="flex-1 bg-transparent text-white text-[20px] font-normal leading-[120%] font-['Helvetica'] placeholder:text-white outline-none"
-          />
-        </div>
+        <form onSubmit={handleEmailSubmit}>
+          <div className="absolute left-[580px] top-[300px] w-[352px] h-[52px] flex items-center px-4 gap-[10px] rounded border border-white">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email address"
+              className="flex-1 bg-transparent text-white text-[20px] font-normal leading-[120%] font-['Helvetica'] placeholder:text-white outline-none"
+              required
+              disabled={isLoading}
+            />
+          </div>
 
-        {/* Continue Button */}
-        <button className="absolute left-[580px] top-[381px] w-[352px] h-[52px] flex items-center justify-center px-[130px] py-[13px] gap-[10px] rounded bg-[#128455] hover:bg-[#0f6d46] transition-colors">
-          <span className="text-white text-center text-[20px] font-normal leading-[120%] font-['Helvetica']">
-            Continue
-          </span>
-        </button>
+          {/* Continue Button */}
+          <button
+            type="submit"
+            disabled={isLoading || !email.trim()}
+            className="absolute left-[580px] top-[381px] w-[352px] h-[52px] flex items-center justify-center px-[130px] py-[13px] gap-[10px] rounded bg-[#128455] hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <span className="text-white text-center text-[20px] font-normal leading-[120%] font-['Helvetica']">
+              {isLoading ? 'Sending...' : 'Continue'}
+            </span>
+          </button>
+        </form>
 
         {/* Sign up link */}
         <div className="absolute left-[650px] top-[449px] w-[212px] h-4 flex items-start gap-[14px]">

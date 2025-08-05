@@ -202,9 +202,9 @@ export function ChatInterface({ onBackToLanding }: ChatInterfaceProps) {
         <div className="p-[16px_64px_22px_64px]">
           <div className="w-[784px] h-[52px] relative mx-auto">
             <div className="w-full h-full border border-[#ACACB1] rounded-[16px] bg-[#FFF] shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_6px_4px_3px_rgba(0,0,0,0.05),0_4px_4px_3px_rgba(0,0,0,0.05),6px_0_4px_3px_rgba(0,0,0,0.05)] backdrop-blur-[3px]"></div>
-            <input 
+            <input
               className="w-full h-full bg-transparent border-none outline-none px-[14px] text-[#000] font-['Helvetica'] text-[16px] font-normal leading-[120%]"
-              placeholder="Send a message"
+              placeholder={isLoading ? "SaintGPT is thinking..." : "Send a message"}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyPress={(e) => {
@@ -212,6 +212,7 @@ export function ChatInterface({ onBackToLanding }: ChatInterfaceProps) {
                   handleSendMessage();
                 }
               }}
+              disabled={isLoading}
             />
             <svg 
               className="w-[16px] h-[16px] absolute right-[18px] top-[18px] cursor-pointer" 

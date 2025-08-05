@@ -70,12 +70,26 @@
     {
       "name": "New Chat",
       "short_name": "Chat",
-      "description": "Start a new conversation",
-      "url": "/chat",
+      "description": "Start a new conversation with SaintGPT",
+      "url": "/",
       "icons": [
         {
-          "src": "/icon-192x192.png",
-          "sizes": "192x192"
+          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=192",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Cooking Assistant",
+      "short_name": "Cook",
+      "description": "Get cooking help and recipes",
+      "url": "/?mode=cooking",
+      "icons": [
+        {
+          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=192",
+          "sizes": "192x192",
+          "type": "image/webp"
         }
       ]
     }
@@ -84,7 +98,29 @@
     "artificial-intelligence",
     "chatbot",
     "cooking-assistant",
-    "knowledge-base"
+    "knowledge-base",
+    "voice-interaction",
+    "text-to-speech",
+    "speech-to-text"
   ],
-  "prefer_related_applications": false
+  "prefer_related_applications": false,
+  "related_applications": [],
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+saintvisionai",
+      "url": "/?action=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/",
+      "accept": {
+        "text/plain": [".txt"],
+        "application/json": [".json"]
+      }
+    }
+  ]
 }

@@ -1,0 +1,32 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#128455;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0A5A3A;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#backgroundGradient)"/>
+  
+  <!-- Logo circle -->
+  <circle cx="300" cy="315" r="120" fill="#FFF09C" stroke="#128455" stroke-width="8"/>
+  
+  <!-- S in circle -->
+  <text x="300" y="360" text-anchor="middle" fill="#128455" font-family="Arial, sans-serif" font-size="100" font-weight="bold">S</text>
+  
+  <!-- Main title -->
+  <text x="550" y="280" fill="#FFF09C" font-family="Arial, sans-serif" font-size="72" font-weight="bold">SaintVisionAI</text>
+  
+  <!-- Subtitle -->
+  <text x="550" y="340" fill="#FFF09C" font-family="Arial, sans-serif" font-size="36" font-weight="normal">Cookin' Knowledge</text>
+  
+  <!-- Description -->
+  <text x="550" y="400" fill="rgba(255,240,156,0.8)" font-family="Arial, sans-serif" font-size="28" font-weight="normal">Your AI assistant for cooking, knowledge, and more</text>
+  
+  <!-- Decorative elements -->
+  <circle cx="950" cy="150" r="40" fill="rgba(255,240,156,0.3)"/>
+  <circle cx="1050" cy="480" r="60" fill="rgba(255,240,156,0.2)"/>
+  <circle cx="150" cy="500" r="30" fill="rgba(255,240,156,0.3)"/>
+</svg>

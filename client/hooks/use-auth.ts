@@ -32,6 +32,12 @@ export function useAuth(): AuthState {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // If Supabase is not available, set loading to false immediately
+    if (!supabase) {
+      setIsLoading(false);
+      return;
+    }
+
     // Get initial session
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (session?.user) {
@@ -43,6 +49,8 @@ export function useAuth(): AuthState {
           subscription: 'free' // Default to free, would be fetched from your backend
         });
       }
+      setIsLoading(false);
+    }).catch(() => {
       setIsLoading(false);
     });
 

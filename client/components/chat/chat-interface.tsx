@@ -214,9 +214,9 @@ export function ChatInterface({ onBackToLanding }: ChatInterfaceProps) {
               }}
               disabled={isLoading}
             />
-            <svg 
-              className="w-[16px] h-[16px] absolute right-[18px] top-[18px] cursor-pointer" 
-              onClick={handleSendMessage}
+            <svg
+              className={`w-[16px] h-[16px] absolute right-[18px] top-[18px] ${isLoading ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'}`}
+              onClick={isLoading ? undefined : handleSendMessage}
               width="16" height="16" viewBox="0 0 16 16" fill="none"
             >
               <g clipPath="url(#clip0_342_442)">

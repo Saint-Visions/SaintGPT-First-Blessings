@@ -22,31 +22,14 @@ export default defineConfig(({ mode }) => ({
     expressPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg'],
-      manifest: {
-        name: 'SaintVisionAI - Cookin\' Knowledge',
-        short_name: 'SaintGPT',
-        description: 'SaintVisionAI powered by Cookin\' Knowledge - Your AI assistant for cooking, knowledge, and more',
-        theme_color: '#128455',
-        background_color: '#0F0F0F',
-        display: 'standalone',
-        scope: '/',
-        start_url: '/',
-        icons: [
-          {
-            src: 'icon-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: 'icon-512x512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
-      },
+      includeAssets: ['favicon.ico', 'safari-pinned-tab.svg'],
+      injectRegister: 'auto',
+      strategies: 'generateSW',
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/api\./i,
@@ -55,14 +38,37 @@ export default defineConfig(({ mode }) => ({
               cacheName: 'api-cache',
               expiration: {
                 maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // <== 365 days
-              },
-              cacheKeyWillBeUsed: async ({ request }) => {
-                return `${request.url}?version=1`;
+                maxAgeSeconds: 60 * 60 * 24 * 7 // 7 days for API calls
+              }
+            }
+          },
+          {
+            urlPattern: /^https:\/\/cdn\.builder\.io/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'builder-io-cache',
+              expiration: {
+                maxEntries: 50,
+                maxAgeSeconds: 60 * 60 * 24 * 30 // 30 days for images
+              }
+            }
+          },
+          {
+            urlPattern: /^https:\/\/saintvisionai-cookin/i,
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'azure-openai-cache',
+              expiration: {
+                maxEntries: 20,
+                maxAgeSeconds: 60 * 60 * 24 // 1 day for AI responses
               }
             }
           }
         ]
+      },
+      devOptions: {
+        enabled: true,
+        type: 'module'
       }
     })
   ],

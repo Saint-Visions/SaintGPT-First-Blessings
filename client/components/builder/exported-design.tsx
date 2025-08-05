@@ -32,13 +32,9 @@ export default function ExportedDesign() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-[#0F0F0F] p-4">
-      <div 
-        className="relative w-full max-w-[1512px] aspect-[1512/982] bg-cover bg-center border border-[#FFF09C66] rounded-lg overflow-hidden"
-        style={{
-          backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F531d109ac8d04acaafa185dbc8d3f1a0?format=webp&width=1600')"
-        }}
-      >
+    <div className="min-h-screen w-full bg-[#0F0F0F] flex items-center justify-center p-4">
+      <div className="w-full max-w-md mx-auto z-10 relative">
+        {/* Remove problematic background image and use solid background */}
         {/* Content overlay */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative w-full max-w-md mx-auto">

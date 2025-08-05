@@ -4,13 +4,12 @@ import { useAuth } from '@/hooks/use-auth';
 export default function ExportedDesign() {
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [showSignup, setShowSignup] = useState(false);
   const { signIn, signInWithEmail } = useAuth();
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-
+    
     setIsLoading(true);
     try {
       await signInWithEmail(email);
@@ -31,127 +30,134 @@ export default function ExportedDesign() {
       setIsLoading(false);
     }
   };
+
   return (
-    <div className="min-h-screen w-full bg-[#0F0F0F] flex items-center justify-center overflow-hidden">
-      {/* Login Screen Frame */}
-      <div className="w-full max-w-[1512px] h-screen max-h-[982px] relative border border-[#FFF09C66] bg-cover bg-center"
-           style={{
-             backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F531d109ac8d04acaafa185dbc8d3f1a0?format=webp&width=800')"
-           }}>
-        
-        {/* SaintVisionAI Logo */}
-        <div className="absolute left-[735px] top-[36px] w-[41px] h-[41px] rounded-[10px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]">
-          <img 
-            src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=82" 
-            alt="SaintVisionAI" 
-            className="w-full h-full object-cover rounded-[10px]"
-          />
-        </div>
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#0F0F0F] p-4">
+      <div 
+        className="relative w-full max-w-[1512px] aspect-[1512/982] bg-cover bg-center border border-[#FFF09C66] rounded-lg overflow-hidden"
+        style={{
+          backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F531d109ac8d04acaafa185dbc8d3f1a0?format=webp&width=1600')"
+        }}
+      >
+        {/* Content overlay */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative w-full max-w-md mx-auto">
+            
+            {/* SaintVisionAI Logo */}
+            <div className="absolute -top-32 left-1/2 transform -translate-x-1/2">
+              <img 
+                src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=82" 
+                alt="SaintVisionAI" 
+                className="w-12 h-12 rounded-lg shadow-lg"
+              />
+            </div>
 
-        {/* Title */}
-        <div className="absolute left-[580px] top-[209px] w-[352px] h-[62px] flex items-center justify-center px-[82px] py-2">
-          <div className="text-[#FFF09C] text-center text-[39px] font-bold leading-[120%] font-['Helvetica']">
-            Saint-GPT
+            {/* Title */}
+            <div className="text-center mb-12">
+              <h1 className="text-[#FFF09C] text-4xl lg:text-5xl font-bold font-['Helvetica'] mb-4">
+                Saint-GPT
+              </h1>
+            </div>
+
+            {/* Authentication Form */}
+            <div className="space-y-6">
+              <form onSubmit={handleEmailSubmit} className="space-y-4">
+                {/* Email Input */}
+                <div className="relative">
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email address"
+                    className="w-full h-14 px-4 bg-transparent border border-white rounded text-white text-lg font-['Helvetica'] placeholder:text-white/80 outline-none focus:border-[#FFF09C] transition-colors"
+                    required
+                    disabled={isLoading}
+                  />
+                </div>
+
+                {/* Continue Button */}
+                <button 
+                  type="submit"
+                  disabled={isLoading || !email.trim()}
+                  className="w-full h-14 bg-[#128455] text-white text-lg font-['Helvetica'] rounded hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isLoading ? 'Sending...' : 'Continue'}
+                </button>
+              </form>
+
+              {/* Sign up link */}
+              <div className="text-center">
+                <span className="text-white text-sm font-['Allerta']">
+                  Don't have an account?{' '}
+                </span>
+                <button className="text-[#128455] text-sm font-['Allerta'] hover:underline">
+                  Sign up
+                </button>
+              </div>
+
+              {/* OR Separator */}
+              <div className="relative flex items-center justify-center my-8">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-[#03A9F4]"></div>
+                </div>
+                <div className="relative bg-transparent px-4 text-[#03A9F4] text-base font-['Helvetica']">
+                  OR
+                </div>
+              </div>
+
+              {/* OAuth Buttons */}
+              <div className="space-y-3">
+                {/* Google Sign In */}
+                <button 
+                  onClick={() => handleOAuthSignIn('google')}
+                  disabled={isLoading}
+                  className="w-full h-14 flex items-center justify-center gap-3 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <svg className="w-6 h-6" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                  </svg>
+                  <span className="text-white text-base font-['Helvetica']">
+                    Continue with Google
+                  </span>
+                </button>
+
+                {/* Microsoft Sign In */}
+                <button 
+                  onClick={() => handleOAuthSignIn('microsoft')}
+                  disabled={isLoading}
+                  className="w-full h-14 flex items-center justify-center gap-3 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <svg className="w-6 h-6" viewBox="0 0 24 24">
+                    <path fill="#f25022" d="M0 0h11v11H0z"/>
+                    <path fill="#00a4ef" d="M13 0h11v11H13z"/>
+                    <path fill="#7fba00" d="M0 13h11v11H0z"/>
+                    <path fill="#ffb900" d="M13 13h11v11H13z"/>
+                  </svg>
+                  <span className="text-white text-base font-['Helvetica']">
+                    Continue with Microsoft Account
+                  </span>
+                </button>
+
+                {/* Apple Sign In */}
+                <button 
+                  onClick={() => handleOAuthSignIn('apple')}
+                  disabled={isLoading}
+                  className="w-full h-14 flex items-center justify-center gap-3 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill="white" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                  </svg>
+                  <span className="text-white text-base font-['Helvetica']">
+                    Continue with Apple
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Email Input */}
-        <form onSubmit={handleEmailSubmit}>
-          <div className="absolute left-[580px] top-[300px] w-[352px] h-[52px] flex items-center px-4 gap-[10px] rounded border border-white">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Email address"
-              className="flex-1 bg-transparent text-white text-[20px] font-normal leading-[120%] font-['Helvetica'] placeholder:text-white outline-none"
-              required
-              disabled={isLoading}
-            />
-          </div>
-
-          {/* Continue Button */}
-          <button
-            type="submit"
-            disabled={isLoading || !email.trim()}
-            className="absolute left-[580px] top-[381px] w-[352px] h-[52px] flex items-center justify-center px-[130px] py-[13px] gap-[10px] rounded bg-[#128455] hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <span className="text-white text-center text-[20px] font-normal leading-[120%] font-['Helvetica']">
-              {isLoading ? 'Sending...' : 'Continue'}
-            </span>
-          </button>
-        </form>
-
-        {/* Sign up link */}
-        <div className="absolute left-[650px] top-[449px] w-[212px] h-4 flex items-start gap-[14px]">
-          <span className="text-white text-center text-[13px] font-normal leading-[120%] font-['Allerta']">
-            Don't have an account?
-          </span>
-          <button className="w-[45px] h-4 flex items-center justify-center">
-            <span className="text-[#128455] text-center text-[13px] font-normal leading-[120%] font-['Allerta'] hover:underline">
-              Sign up
-            </span>
-          </button>
-        </div>
-
-        {/* OR Separator */}
-        <div className="absolute left-[579px] top-[494px] w-[352px] h-[38px]">
-          <div className="absolute left-[159px] top-0 w-[34px] h-[38px] flex flex-col justify-center text-[#03A9F4] text-center text-[16px] font-normal leading-[120%] font-['Helvetica']">
-            OR
-          </div>
-          <div className="absolute left-0 top-[18px] w-[352px] h-0 flex items-start gap-[10px] px-[10px]">
-            <div className="w-[150px] h-[1px] bg-[#03A9F4]"></div>
-            <div className="w-[150px] h-[1px] bg-[#03A9F4] ml-[52px]"></div>
-          </div>
-        </div>
-
-        {/* Google Sign In */}
-        <button
-          onClick={() => handleOAuthSignIn('google')}
-          disabled={isLoading}
-          className="absolute left-[580px] top-[548px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none">
-            <path d="M32.7083 15.0623H31.5V15H18V21H26.4773C25.2405 24.4928 21.9172 27 18 27C13.0297 27 9 22.9702 9 18C9 13.0297 13.0297 9 18 9C20.2943 9 22.3815 9.8655 23.9708 11.2792L28.2135 7.0365C25.5345 4.53975 21.951 3 18 3C9.71625 3 3 9.71625 3 18C3 26.2838 9.71625 33 18 33C26.2838 33 33 26.2838 33 18C33 16.9943 32.8965 16.0125 32.7083 15.0623Z" fill="#FFC107"/>
-            <path d="M4.72951 11.0182L9.65776 14.6325C10.9913 11.331 14.2208 9 18 9C20.2943 9 22.3815 9.8655 23.9708 11.2792L28.2135 7.0365C25.5345 4.53975 21.951 3 18 3C12.2385 3 7.24201 6.25275 4.72951 11.0182Z" fill="#FF3D00"/>
-            <path d="M18 33C21.8745 33 25.395 31.5172 28.0568 29.106L23.4143 25.1775C21.9083 26.3182 20.0363 27 18 27C14.0985 27 10.7858 24.5122 9.53776 21.0405L4.64626 24.8092C7.12876 29.667 12.1703 33 18 33Z" fill="#4CAF50"/>
-            <path d="M32.7083 15.0623H31.5V15H18V21H26.4773C25.8833 22.6778 24.804 24.1245 23.412 25.1782L23.4142 25.1768L28.0568 29.1052C27.7283 29.4037 33 25.5 33 18C33 16.9943 32.8965 16.0125 32.7083 15.0623Z" fill="#1976D2"/>
-          </svg>
-          <span className="text-white text-[16px] font-normal leading-[120%] font-['Helvetica']">
-            Continue with Google
-          </span>
-        </button>
-
-        {/* Microsoft Sign In */}
-        <button
-          onClick={() => handleOAuthSignIn('microsoft')}
-          disabled={isLoading}
-          className="absolute left-[580px] top-[608px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none">
-            <path d="M16.5 16.5H4.5L4.5 4.5L16.5 4.5V16.5Z" fill="#FF5722"/>
-            <path d="M31.5 16.5H19.5V4.5L31.5 4.5V16.5Z" fill="#4CAF50"/>
-            <path d="M31.5 31.5H19.5V19.5H31.5V31.5Z" fill="#FFC107"/>
-            <path d="M16.5 31.5H4.5L4.5 19.5H16.5V31.5Z" fill="#03A9F4"/>
-          </svg>
-          <span className="text-white text-[16px] font-normal leading-[120%] font-['Helvetica']">
-            Continue with Microsoft Account
-          </span>
-        </button>
-
-        {/* Apple Sign In */}
-        <button
-          onClick={() => handleOAuthSignIn('apple')}
-          disabled={isLoading}
-          className="absolute left-[580px] top-[668px] w-[352px] h-[52px] flex items-center px-[10px] py-2 gap-3 rounded border border-[#ACACB1] hover:bg-[rgba(255,255,255,0.1)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <svg className="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none">
-            <path d="M32.0597 25.02C31.2834 26.7441 30.9094 27.5147 29.9109 29.0362C28.5131 31.1625 26.5416 33.8175 24.1059 33.8344C21.9375 33.8541 21.3778 32.4197 18.4331 32.445C15.4913 32.4591 14.8781 33.8625 12.7069 33.84C10.2684 33.8175 8.40375 31.4269 7.00594 29.3034C3.09656 23.3494 2.68312 16.3688 5.09906 12.6563C6.80906 10.0238 9.51188 8.47688 12.0516 8.47688C14.6391 8.47688 16.2647 9.89719 18.4022 9.89719C20.4778 9.89719 21.7406 8.47406 24.7331 8.47406C26.9944 8.47406 29.385 9.70594 31.095 11.8322C25.5037 14.8978 26.4122 22.8825 32.0597 25.02ZM22.4606 6.0975C23.5491 4.69969 24.3759 2.72813 24.075 0.720001C22.3003 0.840939 20.2247 1.97438 19.0125 3.4425C17.9128 4.78125 17.0016 6.76688 17.3559 8.68781C19.2937 8.74969 21.2991 7.59375 22.4606 6.0975Z" fill="black"/>
-          </svg>
-          <span className="text-white text-[16px] font-normal leading-[120%] font-['Helvetica']">
-            Continue with Apple
-          </span>
-        </button>
-
       </div>
     </div>
   );

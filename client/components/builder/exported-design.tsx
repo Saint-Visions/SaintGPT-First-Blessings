@@ -1,50 +1,49 @@
 import React, { useEffect, useState } from 'react';
 import { BuilderComponent, builder } from '@builder.io/react';
 
+// Your Builder.io credentials
+const API_KEY = '2c553a9d8cf24e6eae81a4a63962c5a4';
+const PROJECT_ID = '359e5f7526ba4dc6bdbe0614863f8039';
+
 // Initialize Builder with your API key
-const API_KEY = import.meta.env.VITE_BUILDER_API_KEY || '2c553a9d8cf24e6eae81a4a63962c5a4';
 builder.init(API_KEY);
 
 export default function ExportedDesign() {
   const [content, setContent] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Fetch your specific design from Builder.io
     const fetchContent = async () => {
       try {
-        // Try to get content for current URL first
-        let content = await builder.get('page', {
-          url: window.location.pathname,
-          cachebust: true,
-          includeRefs: true
-        }).promise();
+        console.log('Fetching Builder.io content...');
 
-        // If no content found, try to get any page from your project
-        if (!content) {
-          content = await builder.get('page', {
-            limit: 1,
-            cachebust: true,
-            includeRefs: true
-          }).promise();
-        }
-
-        // If still no content, try fetching all content to see what's available
-        if (!content) {
-          const allContent = await builder.getAll('page', {
-            limit: 10,
-            cachebust: true
-          });
-          console.log('Available Builder.io content:', allContent);
-          if (allContent && allContent.length > 0) {
-            content = allContent[0];
+        // Try direct API call first
+        const response = await fetch(`https://cdn.builder.io/api/v3/content/page?apiKey=${API_KEY}&limit=1&cachebust=true`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
           }
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          console.log('Builder.io API response:', data);
+
+          if (data.results && data.results.length > 0) {
+            setContent(data.results[0]);
+          } else {
+            console.log('No content found in Builder.io project');
+            setError('No content found in your Builder.io project');
+          }
+        } else {
+          throw new Error(`API call failed: ${response.status} ${response.statusText}`);
         }
 
-        setContent(content);
         setLoading(false);
       } catch (err) {
         console.error('Error fetching Builder content:', err);
+        setError(err.message);
         setLoading(false);
       }
     };

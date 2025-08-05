@@ -12,3 +12,16 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Sitemap location
+Sitemap: https://saintvisionai.com/sitemap.xml
+
+# Allow PWA files
+Allow: /manifest.json
+Allow: /sw.js
+Allow: /*.png
+Allow: /*.svg
+Allow: /*.ico
+
+# Block private API endpoints
+Disallow: /api/private

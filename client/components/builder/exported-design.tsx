@@ -103,7 +103,7 @@ export default function ExportedDesign() {
             <div className="flex-1 border-t border-[#03A9F4]"></div>
             <div className="flex-1 border-t border-[#03A9F4]"></div>
           </div>
-          <div className="relative bg-[rgba(0,0,0,0.5)] px-4 text-[#03A9F4] text-[16px] font-['Helvetica'] leading-[1.2]">
+          <div className="relative bg-black/70 px-4 text-[#03A9F4] text-[16px] font-['Helvetica'] leading-[1.2] rounded">
             OR
           </div>
         </div>

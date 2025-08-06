@@ -1,31 +1,33 @@
 import React, { useState } from "react";
-import { useAuth } from '@/hooks/use-auth';
+import { useAuth } from "@/hooks/use-auth";
 
 export default function ExportedDesign() {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { signIn, signInWithEmail } = useAuth();
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    
+
     setIsLoading(true);
     try {
       await signInWithEmail(email);
     } catch (error) {
-      console.error('Error signing in:', error);
+      console.error("Error signing in:", error);
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleOAuthSignIn = async (provider: 'google' | 'microsoft' | 'apple') => {
+  const handleOAuthSignIn = async (
+    provider: "google" | "microsoft" | "apple",
+  ) => {
     setIsLoading(true);
     try {
       await signIn(provider);
     } catch (error) {
-      console.error('Error signing in:', error);
+      console.error("Error signing in:", error);
     } finally {
       setIsLoading(false);
     }
@@ -34,7 +36,10 @@ export default function ExportedDesign() {
   return (
     <div className="w-full h-screen bg-[#0F0F0F] relative overflow-hidden">
       {/* Main login container positioned exactly like your Figma design */}
-      <div className="absolute" style={{ left: '580px', top: '209px', width: '352px' }}>
+      <div
+        className="absolute"
+        style={{ left: "580px", top: "209px", width: "352px" }}
+      >
         {/* Saint-GPT Title */}
         <h1 className="text-[#FFF09C] text-[39px] font-bold leading-[46.8px] font-['Helvetica'] mb-[91px]">
           Saint-GPT
@@ -51,14 +56,14 @@ export default function ExportedDesign() {
             disabled={isLoading}
             className="w-[352px] h-[52px] px-4 py-[13px] mb-[81px] bg-transparent border border-white rounded text-white text-[20px] font-['Helvetica'] placeholder:text-white/70 outline-none focus:border-[#FFF09C] transition-colors"
           />
-          
+
           {/* Continue Button */}
-          <button 
+          <button
             type="submit"
             disabled={isLoading || !email.trim()}
             className="w-[352px] h-[52px] bg-[#128455] text-white text-[20px] font-['Helvetica'] rounded hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed mb-[68px]"
           >
-            {isLoading ? 'Sending...' : 'Continue'}
+            {isLoading ? "Sending..." : "Continue"}
           </button>
         </form>
 
@@ -87,8 +92,8 @@ export default function ExportedDesign() {
         {/* OAuth Buttons */}
         <div className="space-y-[8px]">
           {/* Google Sign In */}
-          <button 
-            onClick={() => handleOAuthSignIn('google')}
+          <button
+            onClick={() => handleOAuthSignIn("google")}
             disabled={isLoading}
             className="w-[352px] h-[52px] flex items-center gap-3 px-[10px] py-2 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
@@ -104,8 +109,8 @@ export default function ExportedDesign() {
           </button>
 
           {/* Microsoft Sign In */}
-          <button 
-            onClick={() => handleOAuthSignIn('microsoft')}
+          <button
+            onClick={() => handleOAuthSignIn("microsoft")}
             disabled={isLoading}
             className="w-[352px] h-[52px] flex items-center gap-3 px-[10px] py-2 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
@@ -121,8 +126,8 @@ export default function ExportedDesign() {
           </button>
 
           {/* Apple Sign In */}
-          <button 
-            onClick={() => handleOAuthSignIn('apple')}
+          <button
+            onClick={() => handleOAuthSignIn("apple")}
             disabled={isLoading}
             className="w-[352px] h-[52px] flex items-center gap-3 px-[10px] py-2 border border-[#ACACB1] rounded hover:bg-white/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
@@ -138,9 +143,9 @@ export default function ExportedDesign() {
 
       {/* SaintVisionAI Logo - positioned like in your design */}
       <div className="absolute left-[735px] top-[36px]">
-        <img 
-          src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F81cc0199edc646c4859de5b5149be61b?format=webp&width=800" 
-          alt="SaintVisionAI" 
+        <img
+          src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F81cc0199edc646c4859de5b5149be61b?format=webp&width=800"
+          alt="SaintVisionAI"
           className="w-[41px] h-[41px] rounded-[10px] shadow-lg"
         />
       </div>

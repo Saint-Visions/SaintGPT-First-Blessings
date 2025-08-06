@@ -45,7 +45,7 @@ export default function SignupScreen({ onLogin, onSuccess }: SignupScreenProps) 
       key="signup-screen" // Force unique render
       className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: "url('https://api.builder.io/api/v1/image/assets/TEMP/c34898a4648a7adeee3784fd7633df367d634f51?width=3024')",
+        backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F18939271d65b48f79d99ca892c78ad24?format=webp&width=800')",
         backgroundColor: '#0F0F0F',
         zIndex: 1
       }}

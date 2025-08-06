@@ -1,7 +1,7 @@
 {
-  "name": "SaintVisionAI - Cookin' Knowledge",
-  "short_name": "SaintGPT",
-  "description": "SaintVisionAI powered by Cookin' Knowledge - Your AI assistant for cooking, knowledge, and more",
+  "name": "Responsible Intelligence | Enterprise AI",
+  "short_name": "SaintAI",
+  "description": "SaintVisionAI - Enterprise AI platform powered by responsible intelligence for cooking knowledge, business solutions, and more",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0F0F0F",
@@ -9,58 +9,58 @@
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en",
-  "categories": ["productivity", "education", "food"],
+  "categories": ["productivity", "education", "food", "business"],
   "icons": [
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=72",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F6de0537b04df4cc5ae58854324eb236a?format=webp&width=72",
       "sizes": "72x72",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=96",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F6de0537b04df4cc5ae58854324eb236a?format=webp&width=96",
       "sizes": "96x96",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=128",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F6de0537b04df4cc5ae58854324eb236a?format=webp&width=128",
       "sizes": "128x128",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=144",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F6de0537b04df4cc5ae58854324eb236a?format=webp&width=144",
       "sizes": "144x144",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=152",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F6de0537b04df4cc5ae58854324eb236a?format=webp&width=152",
       "sizes": "152x152",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=180",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F11b9b73c85124555ba6c72e3dd4478b9?format=webp&width=180",
       "sizes": "180x180",
       "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=192",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Ff631fe3f35d74ed7829f6f77db54ab2a?format=webp&width=192",
       "sizes": "192x192",
       "type": "image/webp",
       "purpose": "any maskable"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=384",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Ff631fe3f35d74ed7829f6f77db54ab2a?format=webp&width=384",
       "sizes": "384x384",
       "type": "image/webp",
       "purpose": "any maskable"
     },
     {
-      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=512",
+      "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1a9f44d7f4b24ad69c81b87a8deb8f2f?format=webp&width=512",
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "any maskable"
@@ -74,7 +74,20 @@
       "url": "/",
       "icons": [
         {
-          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=192",
+          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Ff631fe3f35d74ed7829f6f77db54ab2a?format=webp&width=192",
+          "sizes": "192x192",
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "name": "Enterprise AI",
+      "short_name": "Enterprise",
+      "description": "Access enterprise AI solutions",
+      "url": "/?mode=enterprise",
+      "icons": [
+        {
+          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Ff631fe3f35d74ed7829f6f77db54ab2a?format=webp&width=192",
           "sizes": "192x192",
           "type": "image/webp"
         }
@@ -87,7 +100,7 @@
       "url": "/?mode=cooking",
       "icons": [
         {
-          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1aac74aea2584ef19723875dc9b3a2e0?format=webp&width=192",
+          "src": "https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Ff631fe3f35d74ed7829f6f77db54ab2a?format=webp&width=192",
           "sizes": "192x192",
           "type": "image/webp"
         }
@@ -96,12 +109,15 @@
   ],
   "features": [
     "artificial-intelligence",
+    "enterprise-ai",
+    "responsible-intelligence",
     "chatbot",
     "cooking-assistant",
     "knowledge-base",
     "voice-interaction",
     "text-to-speech",
-    "speech-to-text"
+    "speech-to-text",
+    "business-solutions"
   ],
   "prefer_related_applications": false,
   "related_applications": [],

@@ -171,7 +171,10 @@ Sincerely,
             </button>
             
             <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
-              <div className="w-8 h-8 border-[#FFF09C] border-2 rounded-lg bg-[#57728E]"></div>
+              <div
+                className="w-8 h-8 border-[#FFF09C] border-2 rounded-lg bg-[#57728E] bg-cover bg-center bg-no-repeat"
+                style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
+              ></div>
               <span className="text-white text-[16px] font-['Helvetica']">The Thunderhunt</span>
             </button>
           </div>

@@ -84,8 +84,21 @@ Sincerely,
       {/* Sidebar - only show if showHistory is true */}
       {showHistory && (
         <div className="w-[362px] bg-[#1E1E1E] border-r border-[#3A3A3B] flex flex-col">
-          {/* Sidebar Header */}
+          {/* SaintVision Header */}
           <div className="p-4 border-b border-[#3A3A3B]">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-[52px] h-[53px] bg-[#57728E] border-2 border-[#FFF09C] rounded-lg flex items-center justify-center">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F2503f44ad962790d55eb29e67518f327bad33633"
+                  alt="SaintVisionAI"
+                  className="w-8 h-8 rounded"
+                />
+              </div>
+              <div>
+                <h1 className="text-white text-[20px] font-['Inter'] font-normal leading-6">SaintVisionAi-SaintGPT</h1>
+                <p className="text-[rgba(255,240,156,0.66)] text-[14px] font-['Karma'] font-normal leading-[16.8px]">Cookin' Knowledge</p>
+              </div>
+            </div>
             <button className="w-full flex items-center gap-3 p-2 border border-[#464647] rounded hover:bg-white/5 transition-colors">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 5V19M5 12H19" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

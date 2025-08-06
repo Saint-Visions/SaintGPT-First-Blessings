@@ -32,6 +32,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
     setIsLoading(true);
     try {
       await signIn(provider);
+      onSuccess?.();
     } catch (error) {
       console.error("Error signing in:", error);
     } finally {

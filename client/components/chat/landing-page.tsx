@@ -34,21 +34,21 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
             />
           </div>
           <div>
-            <h1 className="text-white text-[20px] font-['Inter'] font-normal leading-6">SaintVisionAi-SaintGPT</h1>
-            <p className="text-[rgba(255,240,156,0.66)] text-[14px] font-['Karma'] font-normal leading-[16.8px]">Cookin' Knowledge</p>
+          <h1 className="text-white text-[20px] font-['Inter'] font-normal leading-6">SaintVisionAi-SaintGPT</h1>
+          <p className="text-[rgba(255,240,156,0.66)] text-[14px] font-['Karma'] font-normal leading-[16.8px] text-center">Cookin' Knowledge</p>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4">
+        {/* GPT Model Selector */}
+        <div className="bg-[#E0E0E0] rounded-lg p-1 flex items-center">
+          <div className="bg-white rounded-lg px-4 py-2 text-black text-[13px] font-['Helvetica'] font-normal">
+            SaintGPT 4o
+          </div>
+          <div className="px-4 py-2 text-[#8C8C8C] text-[13px] font-['Helvetica'] font-normal">
+            SaintGPT 4.5
           </div>
         </div>
-        
-        <div className="flex items-center gap-4">
-          {/* GPT Model Selector */}
-          <div className="bg-[#E0E0E0] rounded-lg p-1 flex items-center">
-            <div className="bg-white rounded-lg px-4 py-2 text-black text-[13px] font-['Helvetica'] font-normal">
-              GPT-3.5
-            </div>
-            <div className="px-4 py-2 text-[#8C8C8C] text-[13px] font-['Helvetica'] font-normal">
-              GPT-4
-            </div>
-          </div>
           
           <button onClick={onShowHistory} className="text-white hover:text-[#FFF09C] transition-colors">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

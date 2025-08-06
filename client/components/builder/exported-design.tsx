@@ -51,10 +51,10 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
       }}
     >
       {/* Dark overlay for better contrast */}
-      <div className="absolute inset-0 bg-[#0F0F0F]/60 z-10"></div>
+      <div className="absolute inset-0 bg-[#0F0F0F]/60 z-[1010]"></div>
 
       {/* ChatGPT Icon - Top Right */}
-      <div className="absolute top-9 right-4 md:right-8 lg:right-12 z-30">
+      <div className="absolute top-9 right-4 md:right-8 lg:right-12 z-[1030]">
         <div
           className="w-[41px] h-[41px] rounded-lg shadow-lg bg-cover bg-center"
           style={{
@@ -64,7 +64,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
       </div>
 
       {/* Main Login Container - Brought to Front */}
-      <div className="absolute inset-0 flex items-center justify-center z-40">
+      <div className="absolute inset-0 flex items-center justify-center z-[1040]">
         <div className="w-full max-w-[352px] mx-auto px-4 sm:px-0">
           {/* Saint-GPT Title */}
           <div className="text-center mb-6 md:mb-8">

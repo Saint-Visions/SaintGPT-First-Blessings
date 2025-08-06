@@ -44,8 +44,8 @@ export default function ExportedDesign() {
       {/* Dark overlay to improve readability */}
       <div className="absolute inset-0 bg-black/30"></div>
       {/* ChatGPT Icon - Top Right */}
-      <div className="absolute top-9 right-4 md:right-8 lg:right-12">
-        <div 
+      <div className="absolute top-9 right-4 md:right-8 lg:right-12 z-20">
+        <div
           className="w-[41px] h-[41px] rounded-lg shadow-lg bg-cover bg-center"
           style={{
             backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F81cc0199edc646c4859de5b5149be61b?format=webp&width=800')"
@@ -54,7 +54,7 @@ export default function ExportedDesign() {
       </div>
 
       {/* Main Login Container */}
-      <div className="w-full max-w-[352px] mx-auto px-4 sm:px-0">
+      <div className="w-full max-w-[352px] mx-auto px-4 sm:px-0 relative z-10">
         {/* Saint-GPT Title */}
         <div className="text-center mb-8 md:mb-12">
           <h1 className="text-[#FFF09C] text-[32px] sm:text-[39px] font-bold leading-[1.2] font-['Helvetica']">

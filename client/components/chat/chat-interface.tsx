@@ -166,7 +166,7 @@ Sincerely,
               onClick={onShowPricing}
               className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors"
             >
-              <span className="text-white text-[16px] font-['Helvetica']">Upgrade to Plus</span>
+              <span className="text-white text-[16px] font-['Helvetica']">Upgrade to Enterprise</span>
               <span className="ml-auto bg-[#A69E70] text-black text-[10px] font-bold px-1 py-0.5 rounded">NEW</span>
             </button>
             

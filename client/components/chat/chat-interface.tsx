@@ -241,7 +241,7 @@ Sincerely,
                   {msg.role === 'user' ? (
                     <div
                       className="w-full h-full rounded-lg bg-cover bg-center bg-no-repeat"
-                      style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
+                      style={{backgroundImage: `url('${userProfileImage}')`}}
                     ></div>
                   ) : (
                     <img

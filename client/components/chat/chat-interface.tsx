@@ -238,11 +238,14 @@ Sincerely,
               <div className="max-w-4xl mx-auto flex gap-6">
                 <div className="w-9 h-9 flex-shrink-0 rounded-lg overflow-hidden">
                   {msg.role === 'user' ? (
-                    <div className="w-full h-full bg-[#57728E] border-2 border-[#FFF09C] rounded-lg"></div>
+                    <div
+                      className="w-full h-full bg-[#57728E] border-2 border-[#FFF09C] rounded-lg bg-cover bg-center bg-no-repeat"
+                      style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
+                    ></div>
                   ) : (
-                    <img 
-                      src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F81cc0199edc646c4859de5b5149be61b?format=webp&width=800" 
-                      alt="Assistant" 
+                    <img
+                      src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Fa944de873a0ad25aa1c870eb16dbf2789f6c8971"
+                      alt="Assistant"
                       className="w-full h-full object-cover"
                     />
                   )}

@@ -27,9 +27,9 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
       <div className="flex items-center justify-between p-4 border-b border-[#ACACB1]">
         <div className="flex items-center gap-4">
           <div className="w-[52px] h-[53px] bg-[#57728E] border-2 border-[#FFF09C] rounded-lg flex items-center justify-center">
-            <img 
-              src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F81cc0199edc646c4859de5b5149be61b?format=webp&width=800" 
-              alt="SaintVisionAI" 
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F6ecfaf29d9b645aa91fc978f501763cc?format=webp&width=800"
+              alt="SaintVisionAI"
               className="w-8 h-8 rounded"
             />
           </div>

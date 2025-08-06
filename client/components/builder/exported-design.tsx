@@ -15,14 +15,16 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim() || !password.trim()) return;
 
     setIsLoading(true);
+    setError("");
     try {
-      await signInWithEmail(email);
+      await signInWithEmailAndPassword(email, password);
       onSuccess?.();
     } catch (error) {
       console.error("Error signing in:", error);
+      setError(error instanceof Error ? error.message : "Invalid credentials");
     } finally {
       setIsLoading(false);
     }

@@ -162,11 +162,10 @@ Sincerely,
 
           {/* Sidebar Footer */}
           <div className="p-4 border-t border-[#3A3A3B] space-y-2">
-            <button 
+            <button
               onClick={onShowPricing}
               className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors"
             >
-              <div className="w-8 h-8 border-[#FFF09C] border-2 rounded-lg bg-[#57728E]"></div>
               <span className="text-white text-[16px] font-['Helvetica']">Upgrade to Plus</span>
               <span className="ml-auto bg-[#A69E70] text-black text-[10px] font-bold px-1 py-0.5 rounded">NEW</span>
             </button>

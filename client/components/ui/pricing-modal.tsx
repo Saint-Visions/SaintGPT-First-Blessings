@@ -7,6 +7,31 @@ interface PricingModalProps {
 }
 
 export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModalProps) {
+  const handleUpgrade = async () => {
+    try {
+      const userEmail = localStorage.getItem('userEmail'); // Get from your auth system
+      const response = await fetch('/api/billing/create-checkout-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userEmail,
+          successUrl: `${window.location.origin}/success`,
+          cancelUrl: `${window.location.origin}/pricing`,
+        }),
+      });
+
+      const { url } = await response.json();
+      if (url) {
+        window.location.href = url;
+      }
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
+      alert('Failed to start upgrade process. Please try again.');
+    }
+  };
+
   if (!isOpen) return null;
 
   return (

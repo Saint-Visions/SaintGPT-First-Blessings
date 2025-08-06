@@ -34,13 +34,15 @@ export default function ExportedDesign() {
   };
 
   return (
-    <div 
+    <div
       className="min-h-screen w-full relative flex items-center justify-center bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: "url('https://api.builder.io/api/v1/image/assets/TEMP/bd60cd585d4b5eefbf7562c8bdba38d990c9a1bb?width=3024')",
         backgroundColor: 'lightgray'
       }}
     >
+      {/* Dark overlay to improve readability */}
+      <div className="absolute inset-0 bg-black/30"></div>
       {/* ChatGPT Icon - Top Right */}
       <div className="absolute top-9 right-4 md:right-8 lg:right-12">
         <div 

@@ -18,6 +18,7 @@ export default function SignupScreen({ onLogin, onSuccess }: SignupScreenProps) 
     setIsLoading(true);
     try {
       await signInWithEmail(email);
+      onSuccess?.();
     } catch (error) {
       console.error("Error signing up:", error);
     } finally {

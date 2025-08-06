@@ -64,11 +64,14 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
       {/* Main Login Container - Brought to Front */}
       <div className="absolute inset-0 flex items-center justify-center z-[1040]">
         <div className="w-full max-w-[352px] mx-auto px-4 sm:px-0">
-          {/* Saint-GPT Title */}
+          {/* SaintVisionAI Title */}
           <div className="text-center mb-6 md:mb-8">
             <h1 className="text-[#FFF09C] text-[32px] sm:text-[39px] font-bold leading-[1.2] font-['Helvetica']">
-              Saint-GPT
+              SaintVisionAI
             </h1>
+            <p className="text-[rgba(255,240,156,0.66)] text-[16px] font-['Helvetica'] mt-2">
+              Enterprise Intelligence Platform
+            </p>
           </div>
 
           {/* Email Form */}
@@ -79,7 +82,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email address"
+                placeholder="Enterprise email address"
                 required
                 disabled={isLoading}
                 className="w-full h-[52px] px-4 py-[13px] bg-transparent border border-white rounded text-white text-[20px] font-['Helvetica'] placeholder:text-white/80 outline-none focus:border-[#FFF09C] transition-colors"
@@ -92,20 +95,20 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
               disabled={isLoading || !email.trim()}
               className="w-full h-[52px] bg-[#128455] text-white text-[20px] font-['Helvetica'] rounded hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {isLoading ? "Sending..." : "Continue"}
+              {isLoading ? "Authenticating..." : "Access Platform"}
             </button>
           </form>
 
           {/* Sign up link */}
           <div className="flex items-center justify-center gap-[14px] mt-6 md:mt-8">
             <span className="text-white text-[13px] font-['Allerta'] leading-[1.2]">
-              Don't have an account?
+              Need enterprise access?
             </span>
             <button
               onClick={onSignup}
               className="text-[#128455] text-[13px] font-['Allerta'] leading-[1.2] hover:underline"
             >
-              Sign up
+              Request Access
             </button>
           </div>
 
@@ -142,7 +145,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
                 <path d="M32.7083 15.0623H31.5V15H18V21H26.4773C25.8833 22.6778 24.804 24.1245 23.412 25.1782L23.4142 25.1768L28.0568 29.1052C27.7283 29.4037 33 25.5 33 18C33 16.9943 32.8965 16.0125 32.7083 15.0623Z" fill="#1976D2"/>
               </svg>
               <span className="text-white text-[16px] font-['Helvetica'] leading-[1.2]">
-                Continue with Google
+                Enterprise SSO with Google
               </span>
             </button>
 
@@ -166,7 +169,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
                 <path d="M16.5 31.5H4.5L4.5 19.5H16.5V31.5Z" fill="#03A9F4"/>
               </svg>
               <span className="text-white text-[16px] font-['Helvetica'] leading-[1.2]">
-                Continue with Microsoft Account
+                Enterprise SSO with Microsoft
               </span>
             </button>
 
@@ -187,7 +190,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
                 <path d="M32.0597 25.02C31.2835 26.744 30.9094 27.5147 29.911 29.0362C28.5132 31.1625 26.5416 33.8175 24.106 33.8343C21.9375 33.854 21.3778 32.4197 18.4332 32.445C15.4913 32.459 14.8782 33.8625 12.7069 33.84C10.2685 33.8175 8.40378 31.4268 7.00597 29.3034C3.09659 23.3493 2.68316 16.3687 5.09909 12.6562C6.80909 10.0237 9.51191 8.47685 12.0516 8.47685C14.6391 8.47685 16.2647 9.89716 18.4022 9.89716C20.4778 9.89716 21.7407 8.47403 24.7332 8.47403C26.9944 8.47403 29.385 9.70591 31.095 11.8322C25.5038 14.8978 26.4122 22.8825 32.0597 25.02ZM22.4607 6.09747C23.5491 4.69966 24.376 2.7281 24.075 0.719971C22.3003 0.840908 20.2247 1.97435 19.0125 3.44247C17.9128 4.78122 17.0016 6.76685 17.356 8.68778C19.2938 8.74966 21.2991 7.59372 22.4607 6.09747Z" fill="white"/>
               </svg>
               <span className="text-white text-[16px] font-['Helvetica'] leading-[1.2]">
-                Continue with Apple
+                Enterprise SSO with Apple
               </span>
             </button>
           </div>

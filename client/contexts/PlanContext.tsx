@@ -1,11 +1,19 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { User, PLAN_LIMITS } from '../../shared/types';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+} from "react";
+import { User, PLAN_LIMITS } from "../../shared/types";
 
 interface PlanContextType {
   user: User | null;
   loading: boolean;
-  canUseFeature: (feature: 'agent' | 'voice' | 'plugins' | 'files' | 'search') => boolean;
-  getRemainingUsage: (feature: 'agent' | 'voice') => number;
+  canUseFeature: (
+    feature: "agent" | "voice" | "plugins" | "files" | "search",
+  ) => boolean;
+  getRemainingUsage: (feature: "agent" | "voice") => number;
   getTrialDaysRemaining: () => number;
   isTrialExpired: () => boolean;
   refreshUser: () => Promise<void>;
@@ -25,7 +33,7 @@ export function PlanProvider({ children }: PlanProviderProps) {
   const fetchUser = async () => {
     try {
       // Replace with your actual user fetching logic
-      const userEmail = localStorage.getItem('userEmail'); // Temporary - use your auth system
+      const userEmail = localStorage.getItem("userEmail"); // Temporary - use your auth system
       if (!userEmail) {
         setUser(null);
         return;
@@ -39,7 +47,7 @@ export function PlanProvider({ children }: PlanProviderProps) {
         setUser(null);
       }
     } catch (error) {
-      console.error('Error fetching user:', error);
+      console.error("Error fetching user:", error);
       setUser(null);
     } finally {
       setLoading(false);
@@ -50,7 +58,9 @@ export function PlanProvider({ children }: PlanProviderProps) {
     fetchUser();
   }, []);
 
-  const canUseFeature = (feature: 'agent' | 'voice' | 'plugins' | 'files' | 'search'): boolean => {
+  const canUseFeature = (
+    feature: "agent" | "voice" | "plugins" | "files" | "search",
+  ): boolean => {
     if (!user) return false;
 
     const planLimits = PLAN_LIMITS[user.plan];
@@ -58,30 +68,30 @@ export function PlanProvider({ children }: PlanProviderProps) {
     const trialEndsAt = new Date(user.trial_ends_at || 0);
 
     // Check trial expiration for free users
-    if (user.plan === 'free' && trialEndsAt < now) {
+    if (user.plan === "free" && trialEndsAt < now) {
       return false;
     }
 
     switch (feature) {
-      case 'agent':
-        if (user.plan === 'free') {
+      case "agent":
+        if (user.plan === "free") {
           return user.agent_tokens_used < planLimits.agentTokenLimit;
         }
         return true;
 
-      case 'voice':
-        if (user.plan === 'free') {
+      case "voice":
+        if (user.plan === "free") {
           return user.voice_usage_count < planLimits.voiceUsageLimit;
         }
         return true;
 
-      case 'plugins':
+      case "plugins":
         return planLimits.hasPlugins;
 
-      case 'files':
+      case "files":
         return planLimits.hasUnlimitedFiles;
 
-      case 'search':
+      case "search":
         return planLimits.hasEnhancedSearch;
 
       default:
@@ -89,15 +99,15 @@ export function PlanProvider({ children }: PlanProviderProps) {
     }
   };
 
-  const getRemainingUsage = (feature: 'agent' | 'voice'): number => {
-    if (!user || user.plan === 'unlimited') return -1; // Unlimited
+  const getRemainingUsage = (feature: "agent" | "voice"): number => {
+    if (!user || user.plan === "unlimited") return -1; // Unlimited
 
     const planLimits = PLAN_LIMITS[user.plan];
-    
+
     switch (feature) {
-      case 'agent':
+      case "agent":
         return Math.max(0, planLimits.agentTokenLimit - user.agent_tokens_used);
-      case 'voice':
+      case "voice":
         return Math.max(0, planLimits.voiceUsageLimit - user.voice_usage_count);
       default:
         return 0;
@@ -105,21 +115,23 @@ export function PlanProvider({ children }: PlanProviderProps) {
   };
 
   const getTrialDaysRemaining = (): number => {
-    if (!user || user.plan === 'unlimited') return 0;
+    if (!user || user.plan === "unlimited") return 0;
 
     const trialEndsAt = new Date(user.trial_ends_at || 0);
     const now = new Date();
-    const daysRemaining = Math.ceil((trialEndsAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-    
+    const daysRemaining = Math.ceil(
+      (trialEndsAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24),
+    );
+
     return Math.max(0, daysRemaining);
   };
 
   const isTrialExpired = (): boolean => {
-    if (!user || user.plan === 'unlimited') return false;
-    
+    if (!user || user.plan === "unlimited") return false;
+
     const trialEndsAt = new Date(user.trial_ends_at || 0);
     const now = new Date();
-    
+
     return trialEndsAt < now;
   };
 
@@ -130,11 +142,11 @@ export function PlanProvider({ children }: PlanProviderProps) {
 
   const upgradeUser = async () => {
     try {
-      const userEmail = localStorage.getItem('userEmail'); // Replace with your auth system
-      const response = await fetch('/api/billing/create-checkout-session', {
-        method: 'POST',
+      const userEmail = localStorage.getItem("userEmail"); // Replace with your auth system
+      const response = await fetch("/api/billing/create-checkout-session", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           userEmail,
@@ -148,8 +160,8 @@ export function PlanProvider({ children }: PlanProviderProps) {
         window.location.href = url;
       }
     } catch (error) {
-      console.error('Error creating checkout session:', error);
-      alert('Failed to start upgrade process. Please try again.');
+      console.error("Error creating checkout session:", error);
+      alert("Failed to start upgrade process. Please try again.");
     }
   };
 
@@ -170,20 +182,24 @@ export function PlanProvider({ children }: PlanProviderProps) {
 export function usePlan() {
   const context = useContext(PlanContext);
   if (context === undefined) {
-    throw new Error('usePlan must be used within a PlanProvider');
+    throw new Error("usePlan must be used within a PlanProvider");
   }
   return context;
 }
 
 // Hook for feature-specific gating
-export function useFeatureGate(feature: 'agent' | 'voice' | 'plugins' | 'files' | 'search') {
+export function useFeatureGate(
+  feature: "agent" | "voice" | "plugins" | "files" | "search",
+) {
   const { canUseFeature, getRemainingUsage, upgradeUser, user } = usePlan();
-  
+
   return {
     canUse: canUseFeature(feature),
-    remainingUsage: ['agent', 'voice'].includes(feature) ? getRemainingUsage(feature as 'agent' | 'voice') : undefined,
-    plan: user?.plan || 'free',
+    remainingUsage: ["agent", "voice"].includes(feature)
+      ? getRemainingUsage(feature as "agent" | "voice")
+      : undefined,
+    plan: user?.plan || "free",
     upgrade: upgradeUser,
-    isLimited: user?.plan === 'free',
+    isLimited: user?.plan === "free",
   };
 }

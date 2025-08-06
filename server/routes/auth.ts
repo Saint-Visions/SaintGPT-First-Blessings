@@ -1,18 +1,18 @@
-import express, { Request, Response } from 'express';
-import { AuthService } from '../services/auth-service';
+import express, { Request, Response } from "express";
+import { AuthService } from "../services/auth-service";
 
 const router = express.Router();
 
 /**
  * Login endpoint
  */
-router.post('/login', (req: Request, res: Response) => {
+router.post("/login", (req: Request, res: Response) => {
   try {
     const { email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({
-        error: 'Email and password are required'
+        error: "Email and password are required",
       });
     }
 
@@ -20,8 +20,8 @@ router.post('/login', (req: Request, res: Response) => {
 
     if (!user) {
       return res.status(401).json({
-        error: 'Invalid credentials',
-        message: 'Email or password is incorrect'
+        error: "Invalid credentials",
+        message: "Email or password is incorrect",
       });
     }
 
@@ -35,13 +35,12 @@ router.post('/login', (req: Request, res: Response) => {
       success: true,
       user: userResponse,
       token,
-      message: `Welcome back, ${user.name}!`
+      message: `Welcome back, ${user.name}!`,
     });
-
   } catch (error) {
-    console.error('Login error:', error);
+    console.error("Login error:", error);
     res.status(500).json({
-      error: 'Internal server error'
+      error: "Internal server error",
     });
   }
 });
@@ -49,13 +48,13 @@ router.post('/login', (req: Request, res: Response) => {
 /**
  * Verify token endpoint
  */
-router.post('/verify', (req: Request, res: Response) => {
+router.post("/verify", (req: Request, res: Response) => {
   try {
     const { token } = req.body;
 
     if (!token) {
       return res.status(400).json({
-        error: 'Token is required'
+        error: "Token is required",
       });
     }
 
@@ -63,19 +62,18 @@ router.post('/verify', (req: Request, res: Response) => {
 
     if (!user) {
       return res.status(401).json({
-        error: 'Invalid or expired token'
+        error: "Invalid or expired token",
       });
     }
 
     res.json({
       valid: true,
-      user
+      user,
     });
-
   } catch (error) {
-    console.error('Token verification error:', error);
+    console.error("Token verification error:", error);
     res.status(500).json({
-      error: 'Internal server error'
+      error: "Internal server error",
     });
   }
 });
@@ -83,23 +81,23 @@ router.post('/verify', (req: Request, res: Response) => {
 /**
  * Logout endpoint (client-side token removal)
  */
-router.post('/logout', (req: Request, res: Response) => {
+router.post("/logout", (req: Request, res: Response) => {
   res.json({
     success: true,
-    message: 'Logged out successfully'
+    message: "Logged out successfully",
   });
 });
 
 /**
  * Get current user info
  */
-router.get('/me', (req: Request, res: Response) => {
+router.get("/me", (req: Request, res: Response) => {
   try {
-    const token = req.headers.authorization?.replace('Bearer ', '');
+    const token = req.headers.authorization?.replace("Bearer ", "");
 
     if (!token) {
       return res.status(401).json({
-        error: 'No token provided'
+        error: "No token provided",
       });
     }
 
@@ -107,18 +105,17 @@ router.get('/me', (req: Request, res: Response) => {
 
     if (!user) {
       return res.status(401).json({
-        error: 'Invalid or expired token'
+        error: "Invalid or expired token",
       });
     }
 
     res.json({
-      user
+      user,
     });
-
   } catch (error) {
-    console.error('Get user error:', error);
+    console.error("Get user error:", error);
     res.status(500).json({
-      error: 'Internal server error'
+      error: "Internal server error",
     });
   }
 });

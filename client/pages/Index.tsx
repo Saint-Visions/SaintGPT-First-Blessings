@@ -1,62 +1,62 @@
-import React, { useState } from 'react';
-import ExportedDesign from '@/components/builder/exported-design';
-import SignupScreen from '@/components/auth/signup-screen';
-import LandingPage from '@/components/chat/landing-page';
-import ChatInterface from '@/components/chat/chat-interface';
-import PricingModal from '@/components/ui/pricing-modal';
+import React, { useState } from "react";
+import ExportedDesign from "@/components/builder/exported-design";
+import SignupScreen from "@/components/auth/signup-screen";
+import LandingPage from "@/components/chat/landing-page";
+import ChatInterface from "@/components/chat/chat-interface";
+import PricingModal from "@/components/ui/pricing-modal";
 
-type Screen = 'login' | 'signup' | 'landing' | 'chat' | 'history';
+type Screen = "login" | "signup" | "landing" | "chat" | "history";
 
 export default function Index() {
-  const [currentScreen, setCurrentScreen] = useState<Screen>('login');
+  const [currentScreen, setCurrentScreen] = useState<Screen>("login");
   const [showPricing, setShowPricing] = useState(false);
 
   // Debug: Add console log to see current screen
-  console.log('Current screen:', currentScreen);
+  console.log("Current screen:", currentScreen);
 
   return (
     <div className="app-container">
       {/* Only render the current screen - no switch statement to avoid issues */}
-      {currentScreen === 'login' && (
+      {currentScreen === "login" && (
         <ExportedDesign
-          onSignup={() => setCurrentScreen('signup')}
-          onSuccess={() => setCurrentScreen('landing')}
+          onSignup={() => setCurrentScreen("signup")}
+          onSuccess={() => setCurrentScreen("landing")}
         />
       )}
 
-      {currentScreen === 'signup' && (
+      {currentScreen === "signup" && (
         <SignupScreen
-          onLogin={() => setCurrentScreen('login')}
-          onSuccess={() => setCurrentScreen('landing')}
+          onLogin={() => setCurrentScreen("login")}
+          onSuccess={() => setCurrentScreen("landing")}
         />
       )}
-      
-      {currentScreen === 'landing' && (
+
+      {currentScreen === "landing" && (
         <LandingPage
-          onStartChat={() => setCurrentScreen('chat')}
-          onShowHistory={() => setCurrentScreen('history')}
+          onStartChat={() => setCurrentScreen("chat")}
+          onShowHistory={() => setCurrentScreen("history")}
           onShowPricing={() => setShowPricing(true)}
         />
       )}
-      
-      {currentScreen === 'chat' && (
-        <ChatInterface 
-          showHistory={false} 
-          onShowHistory={() => setCurrentScreen('history')} 
-          onShowPricing={() => setShowPricing(true)} 
+
+      {currentScreen === "chat" && (
+        <ChatInterface
+          showHistory={false}
+          onShowHistory={() => setCurrentScreen("history")}
+          onShowPricing={() => setShowPricing(true)}
         />
       )}
-      
-      {currentScreen === 'history' && (
-        <ChatInterface 
-          showHistory={true} 
-          onHideHistory={() => setCurrentScreen('chat')} 
-          onShowPricing={() => setShowPricing(true)} 
+
+      {currentScreen === "history" && (
+        <ChatInterface
+          showHistory={true}
+          onHideHistory={() => setCurrentScreen("chat")}
+          onShowPricing={() => setShowPricing(true)}
         />
       )}
 
       {/* Pricing Modal */}
-      <PricingModal 
+      <PricingModal
         isOpen={showPricing}
         onClose={() => setShowPricing(false)}
         onUpgrade={() => {

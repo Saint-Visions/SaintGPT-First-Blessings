@@ -6,14 +6,18 @@ interface PricingModalProps {
   onUpgrade: () => void;
 }
 
-export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModalProps) {
+export default function PricingModal({
+  isOpen,
+  onClose,
+  onUpgrade,
+}: PricingModalProps) {
   const handleUpgrade = async () => {
     try {
-      const userEmail = localStorage.getItem('userEmail'); // Get from your auth system
-      const response = await fetch('/api/billing/create-checkout-session', {
-        method: 'POST',
+      const userEmail = localStorage.getItem("userEmail"); // Get from your auth system
+      const response = await fetch("/api/billing/create-checkout-session", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           userEmail,
@@ -27,8 +31,8 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
         window.location.href = url;
       }
     } catch (error) {
-      console.error('Error creating checkout session:', error);
-      alert('Failed to start upgrade process. Please try again.');
+      console.error("Error creating checkout session:", error);
+      alert("Failed to start upgrade process. Please try again.");
     }
   };
 
@@ -42,13 +46,31 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
           <h2 className="text-white font-bold text-[16px] font-['Helvetica'] leading-[1.2]">
             SaintGPT-Cookin' Knowledge
           </h2>
-          <button 
+          <button
             onClick={onClose}
             className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C8C8C] hover:text-white transition-colors"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M18 6L6 18"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M6 6L18 18"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
         </div>
@@ -86,14 +108,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
           <div className="absolute left-6 top-[84px] space-y-2">
             {/* Model Access */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_613)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_613">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -101,17 +138,32 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
                 OpenAI GPT-4o down to 3.5 (basic model)
               </span>
             </div>
-            
+
             {/* Agent Access */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_410)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_410">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -119,17 +171,32 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
                 Limited trial access to Azure Agent
               </span>
             </div>
-            
+
             {/* Voice & Drag/Drop */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_443)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_443">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -140,14 +207,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
 
             {/* Upload + Files */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_443)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_443">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -158,10 +240,33 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
 
             {/* Plugins */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 6L6 6" stroke="#8C8C8C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M6 3L6 3" stroke="#8C8C8C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M6 9L6 9" stroke="#8C8C8C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M6 6L6 6"
+                  stroke="#8C8C8C"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M6 3L6 3"
+                  stroke="#8C8C8C"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M6 9L6 9"
+                  stroke="#8C8C8C"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
               <span className="text-[#8C8C8C] text-[10px] font-['Helvetica'] leading-[1.2] w-[179px]">
                 ❌ No plugins/tools
@@ -170,14 +275,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
 
             {/* Search */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_443)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#FFF09C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#FFF09C"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_443">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -191,14 +311,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
           <div className="absolute left-[312px] top-[84px] space-y-2">
             {/* Model Access */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_447)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_447">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -206,17 +341,32 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
                 GPT-4 (Azure/GPT fallback tiered logic)
               </span>
             </div>
-            
+
             {/* Agent Access */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_705)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_705">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -224,17 +374,32 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
                 Full Agent (memory + persistent chat)
               </span>
             </div>
-            
+
             {/* Voice & Drag/Drop */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_668)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_668">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -245,14 +410,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
 
             {/* Upload + Files */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_668)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_668">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -263,14 +443,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
 
             {/* Plugins */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_668)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_668">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>
@@ -281,14 +476,29 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
 
             {/* Search */}
             <div className="flex items-start gap-2">
-              <svg className="w-3 h-3 mt-0.5 flex-shrink-0" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg
+                className="w-3 h-3 mt-0.5 flex-shrink-0"
+                viewBox="0 0 12 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <g clipPath="url(#clip0_366_668)">
-                  <path d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M11 2L6 7.005L4.5 5.505" stroke="#128455" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M11 5.53999V5.99999C10.9994 7.0782 10.6503 8.12733 10.0047 8.99091C9.35908 9.85448 8.45164 10.4862 7.41768 10.7919C6.38372 11.0977 5.27863 11.0609 4.26724 10.6873C3.25584 10.3136 2.39233 9.62304 1.80548 8.71853C1.21863 7.81401 0.939896 6.74403 1.01084 5.66815C1.08178 4.59228 1.4986 3.56816 2.19914 2.74853C2.89968 1.9289 3.84639 1.35768 4.89809 1.12007C5.9498 0.882448 7.05013 0.991162 8.035 1.42999"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11 2L6 7.005L4.5 5.505"
+                    stroke="#128455"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </g>
                 <defs>
                   <clipPath id="clip0_366_668">
-                    <rect width="12" height="12" fill="white"/>
+                    <rect width="12" height="12" fill="white" />
                   </clipPath>
                 </defs>
               </svg>

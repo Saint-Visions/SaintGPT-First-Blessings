@@ -3,6 +3,7 @@
 ## 🚀 Vercel Deployment (Recommended)
 
 ### Quick Deploy
+
 1. **Connect GitHub repo** to Vercel
 2. **Import** `Saint-Visions/builder-stellar-haven`
 3. **Add Environment Variables** in Vercel dashboard:
@@ -36,11 +37,13 @@ ASSEMBLYAI_API_KEY=40bdc903d2da47fa861e86eb0e3c5622
 4. **Deploy** - Vercel will automatically build and deploy!
 
 ### Build Commands (Auto-detected)
+
 - **Build Command**: `npm run vercel-build`
 - **Output Directory**: `dist/spa`
 - **Install Command**: `npm install`
 
 ## 🎯 What Works After Deployment
+
 - ✅ Full SaintVisionAI platform
 - ✅ Real Stripe payments ($17/mo)
 - ✅ Voice & speech features
@@ -49,13 +52,17 @@ ASSEMBLYAI_API_KEY=40bdc903d2da47fa861e86eb0e3c5622
 - ✅ Your authentication system
 
 ## 📱 Mobile App Deployment
+
 The PWA manifest is ready for:
+
 - **Google Play Store** (via TWA)
 - **Apple App Store** (via PWA support)
 - **Direct install** from browser
 
 ## 🔧 Troubleshooting
+
 If deployment fails:
+
 1. Check environment variables are set
 2. Ensure Node.js 18+ is selected
 3. Verify build logs in Vercel dashboard

@@ -62,7 +62,10 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
         <div className="w-[362px] bg-[#1E1E1E] flex flex-col">
           {/* New Chat Button */}
           <div className="p-4">
-            <button className="w-[274px] flex items-center gap-3 p-2 border border-[#464647] rounded hover:bg-white/5 transition-colors">
+            <button
+              onClick={onStartChat}
+              className="w-[274px] flex items-center gap-3 p-2 border border-[#464647] rounded hover:bg-white/5 transition-colors"
+            >
               <div className="w-[14px] h-[14px] relative">
                 <div className="w-[14px] h-0 bg-white absolute top-[7px]"></div>
                 <div className="w-[13px] h-0 bg-white absolute left-[7px] top-0"></div>

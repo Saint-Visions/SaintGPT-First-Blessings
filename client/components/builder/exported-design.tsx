@@ -18,6 +18,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
     setIsLoading(true);
     try {
       await signInWithEmail(email);
+      onSuccess?.();
     } catch (error) {
       console.error("Error signing in:", error);
     } finally {

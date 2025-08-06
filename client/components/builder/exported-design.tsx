@@ -99,7 +99,10 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
           <span className="text-white text-[13px] font-['Allerta'] leading-[1.2]">
             Don't have an account?
           </span>
-          <button className="text-[#128455] text-[13px] font-['Allerta'] leading-[1.2] hover:underline">
+          <button
+            onClick={onSignup}
+            className="text-[#128455] text-[13px] font-['Allerta'] leading-[1.2] hover:underline"
+          >
             Sign up
           </button>
         </div>

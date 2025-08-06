@@ -45,7 +45,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
       key="login-screen" // Force unique render
       className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: "url('https://api.builder.io/api/v1/image/assets/TEMP/bd60cd585d4b5eefbf7562c8bdba38d990c9a1bb?width=3024')",
+        backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Fa0900465cd414dccb40368dd6010d112?format=webp&width=800')",
         backgroundColor: '#0F0F0F',
         zIndex: 1000
       }}

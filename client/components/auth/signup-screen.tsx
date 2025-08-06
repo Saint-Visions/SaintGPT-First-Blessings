@@ -107,7 +107,10 @@ export default function SignupScreen({ onLogin, onSuccess }: SignupScreenProps) 
           <span className="text-white text-[13px] font-['Allerta'] leading-[1.2]">
             Already have an account?
           </span>
-          <button className="text-[#128455] text-[13px] font-['Allerta'] leading-[1.2] hover:underline">
+          <button
+            onClick={onLogin}
+            className="text-[#128455] text-[13px] font-['Allerta'] leading-[1.2] hover:underline"
+          >
             Log in
           </button>
         </div>

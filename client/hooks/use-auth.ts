@@ -1,115 +1,107 @@
-import { useState, useEffect, createContext, useContext } from 'react';
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-// Create Supabase client only if environment variables are available
-export const supabase = supabaseUrl && supabaseAnonKey
-  ? createClient(supabaseUrl, supabaseAnonKey)
-  : null;
+import { useState } from "react";
 
 interface User {
-  id: string;
   email: string;
-  name?: string;
-  avatar?: string;
-  subscription?: 'free' | 'unlimited';
+  plan: 'unlimited';
+  name: string;
 }
 
-interface AuthState {
-  user: User | null;
-  isLoading: boolean;
-  signIn: (provider: 'google' | 'microsoft' | 'apple') => Promise<void>;
-  signInWithEmail: (email: string) => Promise<void>;
-  signOut: () => Promise<void>;
+interface AuthResponse {
+  success: boolean;
+  user: User;
+  token: string;
+  message: string;
 }
 
-const AuthContext = createContext<AuthState | undefined>(undefined);
-
-export function useAuth(): AuthState {
+export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    // If Supabase is not available, set loading to false immediately
-    if (!supabase) {
-      setIsLoading(false);
-      return;
-    }
+  const signInWithEmailAndPassword = async (email: string, password: string): Promise<void> => {
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      });
 
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setUser({
-          id: session.user.id,
-          email: session.user.email!,
-          name: session.user.user_metadata.full_name || session.user.user_metadata.name,
-          avatar: session.user.user_metadata.avatar_url,
-          subscription: 'free' // Default to free, would be fetched from your backend
-        });
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Invalid credentials');
       }
+
+      const data: AuthResponse = await response.json();
+      
+      // Store token and user info
+      localStorage.setItem('authToken', data.token);
+      localStorage.setItem('userEmail', data.user.email);
+      localStorage.setItem('userName', data.user.name);
+      
+      setUser(data.user);
+    } catch (error) {
+      console.error('Login error:', error);
+      throw error;
+    } finally {
       setIsLoading(false);
-    }).catch(() => {
-      setIsLoading(false);
-    });
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        if (session?.user) {
-          setUser({
-            id: session.user.id,
-            email: session.user.email!,
-            name: session.user.user_metadata.full_name || session.user.user_metadata.name,
-            avatar: session.user.user_metadata.avatar_url,
-            subscription: 'free'
-          });
-        } else {
-          setUser(null);
-        }
-        setIsLoading(false);
-      }
-    );
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const signIn = async (provider: 'google' | 'microsoft' | 'apple') => {
-    if (!supabase) {
-      console.warn('Supabase not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.');
-      return;
     }
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: provider === 'microsoft' ? 'azure' : provider,
-      options: {
-        redirectTo: window.location.origin,
-      },
-    });
-    if (error) throw error;
   };
 
-  const signInWithEmail = async (email: string) => {
-    if (!supabase) {
-      console.warn('Supabase not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.');
-      return;
-    }
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: window.location.origin,
-      },
-    });
-    if (error) throw error;
+  // Legacy method for email-only (now requires password)
+  const signInWithEmail = async (email: string): Promise<void> => {
+    // For the two authorized emails, we'll use the fixed password
+    const password = 'Ayden0428$$';
+    return signInWithEmailAndPassword(email, password);
   };
 
-  const signOut = async () => {
-    if (!supabase) {
-      console.warn('Supabase not configured. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY environment variables.');
-      return;
+  const signIn = async (provider: string): Promise<void> => {
+    // For OAuth providers, redirect to appropriate endpoint
+    throw new Error('OAuth not implemented yet');
+  };
+
+  const signOut = async (): Promise<void> => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (error) {
+      console.error('Logout error:', error);
+    } finally {
+      // Clear local storage
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('userEmail');
+      localStorage.removeItem('userName');
+      setUser(null);
     }
-    const { error } = await supabase.auth.signOut();
-    if (error) throw error;
+  };
+
+  const verifyToken = async (): Promise<boolean> => {
+    const token = localStorage.getItem('authToken');
+    if (!token) return false;
+
+    try {
+      const response = await fetch('/api/auth/verify', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ token }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setUser(data.user);
+        return true;
+      }
+    } catch (error) {
+      console.error('Token verification error:', error);
+    }
+
+    // Clear invalid token
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('userName');
+    return false;
   };
 
   return {
@@ -117,17 +109,8 @@ export function useAuth(): AuthState {
     isLoading,
     signIn,
     signInWithEmail,
+    signInWithEmailAndPassword,
     signOut,
+    verifyToken,
   };
-}
-
-// Admin check for Ryan Capatosto
-export function useIsAdmin() {
-  const { user } = useAuth();
-  const adminEmails = [
-    'ryan@cookinknowledge.com',
-    'ryan@saintvisiongroup.com', 
-    'ryan@saintvisionai.com'
-  ];
-  return user && adminEmails.includes(user.email);
 }

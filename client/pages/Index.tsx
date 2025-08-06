@@ -32,9 +32,10 @@ export default function Index() {
       )}
       
       {currentScreen === 'landing' && (
-        <LandingPage 
-          onStartChat={() => setCurrentScreen('chat')} 
-          onShowHistory={() => setCurrentScreen('history')} 
+        <LandingPage
+          onStartChat={() => setCurrentScreen('chat')}
+          onShowHistory={() => setCurrentScreen('history')}
+          onShowPricing={() => setShowPricing(true)}
         />
       )}
       

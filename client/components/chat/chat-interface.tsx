@@ -335,7 +335,51 @@ Sincerely,
 
         {/* Input Area */}
         <div className="p-6 border-t border-[#ACACB1]">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto space-y-4">
+
+            {/* File Upload Area */}
+            {showFileUpload && (
+              <FileUpload
+                onFileUpload={handleFileUpload}
+                maxFiles={3}
+                maxFileSize={10}
+                className="mb-4"
+              />
+            )}
+
+            {/* Uploaded Files Display */}
+            {uploadedFiles.length > 0 && (
+              <div className="flex flex-wrap gap-2 mb-4">
+                {uploadedFiles.map((file, index) => (
+                  <div key={index} className="flex items-center gap-2 bg-[#1E1E1E] border border-[#3A3A3B] rounded-lg px-3 py-2">
+                    <svg className="w-4 h-4 text-[#FFF09C]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path d="M14 2V8H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span className="text-white text-sm truncate max-w-xs">{file.name}</span>
+                    <button
+                      onClick={() => setUploadedFiles(files => files.filter((_, i) => i !== index))}
+                      className="text-[#8C8C8C] hover:text-red-400 transition-colors"
+                    >
+                      <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Voice Interaction */}
+            <VoiceInteraction
+              onVoiceInput={handleVoiceInput}
+              onSpeakText={handleSpeakText}
+              isListening={isListening}
+              isSpeaking={isSpeaking}
+              className="mb-4"
+            />
+
+            {/* Input Box with Controls */}
             <div className="relative">
               <input
                 type="text"
@@ -343,11 +387,25 @@ Sincerely,
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                 placeholder="Ask SaintVisionAI anything..."
-                className="w-full h-[52px] px-4 pr-12 bg-white border border-[#ACACB1] rounded-2xl shadow-lg text-black text-[16px] font-['Helvetica'] outline-none focus:border-[#FFF09C] transition-colors"
+                className="w-full h-[52px] px-4 pr-24 bg-white border border-[#ACACB1] rounded-2xl shadow-lg text-black text-[16px] font-['Helvetica'] outline-none focus:border-[#FFF09C] transition-colors"
               />
+
+              {/* File Upload Button */}
+              <button
+                onClick={() => setShowFileUpload(!showFileUpload)}
+                className="absolute right-16 top-1/2 -translate-y-1/2 text-[#8C8C8C] hover:text-black transition-colors"
+                title="Attach files"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21.44 11.05L12.25 20.24C11.1242 21.3658 9.59722 21.9983 8.005 21.9983C6.41278 21.9983 4.88583 21.3658 3.76 20.24C2.63417 19.1142 2.00166 17.5872 2.00166 15.995C2.00166 14.4028 2.63417 12.8758 3.76 11.75L12.33 3.18C13.0806 2.42944 14.0978 2.00727 15.16 2.00727C16.2222 2.00727 17.2394 2.42944 17.99 3.18C18.7406 3.93056 19.1627 4.94778 19.1627 6.01C19.1627 7.07222 18.7406 8.08944 17.99 8.84L9.41 17.41C9.03494 17.7851 8.52556 17.9961 8 17.9961C7.47444 17.9961 6.96506 17.7851 6.59 17.41C6.21494 17.0349 6.00389 16.5256 6.00389 16C6.00389 15.4744 6.21494 14.9651 6.59 14.59L14.71 6.48" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+
+              {/* Send Button */}
               <button
                 onClick={handleSendMessage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C8C8C] hover:text-black transition-colors"
+                disabled={!message.trim() && uploadedFiles.length === 0}
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8C8C8C] hover:text-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M7 11L12 6L17 11M12 18V7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

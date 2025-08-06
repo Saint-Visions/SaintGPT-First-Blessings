@@ -280,7 +280,7 @@ Sincerely,
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                placeholder="Send a message"
+                placeholder="Ask SaintVisionAI anything..."
                 className="w-full h-[52px] px-4 pr-12 bg-white border border-[#ACACB1] rounded-2xl shadow-lg text-black text-[16px] font-['Helvetica'] outline-none focus:border-[#FFF09C] transition-colors"
               />
               <button
@@ -295,8 +295,8 @@ Sincerely,
             
             <div className="text-center mt-4">
               <p className="text-[#3A3A3B] text-[13px] font-['Helvetica'] font-normal leading-[23.4px]">
-                Free Research Preview. ChatGPT may produce inaccurate information about people, places, or facts. 
-                <span className="underline">ChatGPT August 3 Version</span>
+                SaintVisionAI Enterprise Platform. AI-generated content should be verified for business-critical decisions.
+                <span className="underline">Enterprise v2.1</span>
               </p>
             </div>
           </div>

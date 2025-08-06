@@ -93,6 +93,26 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
               />
             </div>
 
+            {/* Password Input */}
+            <div className="w-full">
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enterprise password"
+                required
+                disabled={isLoading}
+                className="w-full h-[52px] px-4 py-[13px] bg-transparent border border-white rounded text-white text-[20px] font-['Helvetica'] placeholder:text-white/80 outline-none focus:border-[#FFF09C] transition-colors"
+              />
+            </div>
+
+            {/* Error Message */}
+            {error && (
+              <div className="w-full p-3 bg-red-600/20 border border-red-500 rounded">
+                <p className="text-red-300 text-sm">{error}</p>
+              </div>
+            )}
+
             {/* Continue Button */}
             <button
               type="submit"

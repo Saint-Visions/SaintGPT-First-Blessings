@@ -18,16 +18,16 @@ export default function Index() {
     <div className="app-container">
       {/* Only render the current screen - no switch statement to avoid issues */}
       {currentScreen === 'login' && (
-        <ExportedDesign 
-          onSignup={() => setCurrentScreen('signup')} 
-          onSuccess={() => setCurrentScreen('landing')} 
+        <ExportedDesign
+          onSignup={() => setCurrentScreen('signup')}
+          onSuccess={() => setCurrentScreen('history')}
         />
       )}
-      
+
       {currentScreen === 'signup' && (
-        <SignupScreen 
-          onLogin={() => setCurrentScreen('login')} 
-          onSuccess={() => setCurrentScreen('landing')} 
+        <SignupScreen
+          onLogin={() => setCurrentScreen('login')}
+          onSuccess={() => setCurrentScreen('history')}
         />
       )}
       

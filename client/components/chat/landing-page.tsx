@@ -129,7 +129,7 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
           {/* Content with prompt suggestions at bottom */}
           <div className="relative z-10 flex-1 flex flex-col justify-end p-6">
             {/* Prompt Suggestions */}
-            <div className="grid grid-cols-2 gap-4 mb-8 max-w-[731px] mx-auto">
+            <div className="grid grid-cols-2 gap-4 mb-8 max-w-[760px] mx-auto">
               {promptSuggestions.map((prompt, index) => (
                 <button
                   key={index}
@@ -137,7 +137,7 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
                     setMessage(prompt.title);
                     onStartChat();
                   }}
-                  className="w-[360px] h-[64px] border border-[#ACACB1] rounded-2xl p-4 text-left hover:bg-white/5 transition-colors"
+                  className="w-full h-[64px] border border-[#ACACB1] rounded-2xl p-4 text-left hover:bg-white/5 transition-colors"
                 >
                   <div className="text-[#3A3A3B] text-[16px] font-['Helvetica'] font-normal leading-[19.2px] mb-1">
                     {prompt.title}

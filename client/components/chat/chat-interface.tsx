@@ -290,17 +290,37 @@ Sincerely,
                   </div>
                   {msg.role === 'assistant' && (
                     <div className="flex gap-2 mt-4">
-                      <button className="text-[#8C8C8C] hover:text-white transition-colors">
+                      <button
+                        onClick={() => {
+                          if ('speechSynthesis' in window) {
+                            if (window.speechSynthesis.speaking) {
+                              window.speechSynthesis.cancel();
+                            } else {
+                              const utterance = new SpeechSynthesisUtterance(msg.content);
+                              utterance.rate = 0.9;
+                              window.speechSynthesis.speak(utterance);
+                            }
+                          }
+                        }}
+                        className="text-[#8C8C8C] hover:text-white transition-colors"
+                        title="Read aloud"
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11 5L6 9H2V15H6L11 19V5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M19.07 4.93C20.9445 6.80448 20.9445 9.89552 19.07 11.77M15.54 8.46C16.4774 9.39764 16.4774 10.9024 15.54 11.84" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                      <button className="text-[#8C8C8C] hover:text-white transition-colors" title="Copy">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M16 4H18C19.1046 4 20 4.89543 20 6V18C20 19.1046 19.1046 20 18 20H6C4.89543 20 4 19.1046 4 18V6C4 4.89543 4.89543 4 6 4H8M16 4V2M16 4V6M8 4V2M8 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       </button>
-                      <button className="text-[#8C8C8C] hover:text-white transition-colors">
+                      <button className="text-[#8C8C8C] hover:text-white transition-colors" title="Thumbs down">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>
                       </button>
-                      <button className="text-[#8C8C8C] hover:text-white transition-colors">
+                      <button className="text-[#8C8C8C] hover:text-white transition-colors" title="Thumbs up">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M7 14L12 9L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                         </svg>

@@ -38,4 +38,7 @@ export const PLAN_LIMITS: Record<'free' | 'unlimited', PlanLimits> = {
 };
 
 export const TRIAL_DURATION_DAYS = 7;
-export const STRIPE_PRICE_ID = 'price_saintgpt_unlimited_17'; // Replace with actual Stripe price ID
+export const STRIPE_PRICE_IDS = {
+  free: 'price_1RsblIFZsXxBWnjQMMw18RI5',
+  unlimited: 'price_1RsabJFZsXxBWnjQ88YSpfqg'
+};

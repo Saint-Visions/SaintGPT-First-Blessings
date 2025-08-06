@@ -3,9 +3,10 @@ import React, { useState } from 'react';
 interface LandingPageProps {
   onStartChat: () => void;
   onShowHistory: () => void;
+  onShowPricing?: () => void;
 }
 
-export default function LandingPage({ onStartChat, onShowHistory }: LandingPageProps) {
+export default function LandingPage({ onStartChat, onShowHistory, onShowPricing }: LandingPageProps) {
   const [message, setMessage] = useState('');
 
   const handleSendMessage = () => {
@@ -91,7 +92,9 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
           {/* Bottom Section */}
           <div className="p-4 space-y-2">
             {/* Upgrade Button */}
-            <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
+            <button
+              onClick={() => onShowPricing && onShowPricing()}
+              className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
               <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="18" cy="12.8735" r="4" stroke="white" strokeWidth="1.5"/>
                 <path d="M11 26.8735V23.8735C11 21.6644 14.134 19.8735 18 19.8735C21.866 19.8735 25 21.6644 25 23.8735V26.8735" stroke="white" strokeWidth="1.5"/>
@@ -101,7 +104,9 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
             </button>
             
             {/* User Profile */}
-            <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
+            <button
+              onClick={() => alert('Profile settings coming soon!')}
+              className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
               <div
                 className="w-9 h-9 border-[rgba(255,240,156,0.66)] border-2 rounded-lg bg-cover bg-center"
                 style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}

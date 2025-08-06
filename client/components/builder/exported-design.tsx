@@ -116,7 +116,7 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
             {/* Continue Button */}
             <button
               type="submit"
-              disabled={isLoading || !email.trim()}
+              disabled={isLoading || !email.trim() || !password.trim()}
               className="w-full h-[52px] bg-[#128455] text-white text-[20px] font-['Helvetica'] rounded hover:bg-[#0f6d46] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? "Authenticating..." : "Access Platform"}

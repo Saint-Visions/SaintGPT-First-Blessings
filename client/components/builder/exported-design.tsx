@@ -50,8 +50,6 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
         zIndex: 1000
       }}
     >
-      {/* Dark overlay for better contrast */}
-      <div className="absolute inset-0 bg-[#0F0F0F]/60 z-[1010]"></div>
 
       {/* ChatGPT Icon - Top Right */}
       <div className="absolute top-9 right-4 md:right-8 lg:right-12 z-[1030]">

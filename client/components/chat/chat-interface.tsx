@@ -213,7 +213,12 @@ Sincerely,
           <div className="flex items-center gap-4">
             {/* GPT Model Selector */}
             <div className="bg-[#E0E0E0] rounded-lg p-1 flex items-center">
-              <div className="bg-white rounded-lg px-4 py-2 text-black text-[13px] font-['Helvetica'] font-normal">
+              <div className="bg-white rounded-lg px-4 py-2 text-black text-[13px] font-['Helvetica'] font-normal flex items-center gap-2">
+                <img
+                  src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Faac7a72054f940588c6c4e3a88170f8a?format=webp&width=800"
+                  alt="SaintGPT Icon"
+                  className="w-4 h-4"
+                />
                 SaintGPT 4o
               </div>
               <div className="px-4 py-2 text-[#8C8C8C] text-[13px] font-['Helvetica'] font-normal">

@@ -27,11 +27,11 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
       <div className="h-[75px] bg-[#0F0F0F] flex items-center justify-between px-4">
         {/* Left Side - Logo and Branding */}
         <div className="flex items-center gap-4">
-          <div className="w-[52px] h-[53px] border-2 border-[#FFF09C] rounded-lg flex items-center justify-center">
+          <div className="w-[52px] h-[53px] rounded-lg flex items-center justify-center">
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F2503f44ad962790d55eb29e67518f327bad33633"
               alt="SaintVisionAI"
-              className="w-8 h-8 rounded"
+              className="w-12 h-12 rounded"
             />
           </div>
           <div>
@@ -118,11 +118,11 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
         {/* Main Content */}
         <div className="flex-1 flex flex-col relative">
           {/* Cookin' Knowledge Image - Large Centered */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{transform: 'translateY(-100px)'}}>
             <img
               src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Fc621389d771b43fabcde3de3f8d4b236?format=webp&width=800"
               alt="Cookin' Knowledge"
-              className="w-[221px] h-[143px] opacity-35"
+              className="w-[221px] h-[143px] opacity-20"
             />
           </div>
 

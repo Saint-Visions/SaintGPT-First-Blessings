@@ -13,7 +13,11 @@ interface ChatInterfaceProps {
 export default function ChatInterface({ showHistory, onShowHistory, onHideHistory, onShowPricing }: ChatInterfaceProps) {
   const [message, setMessage] = useState('');
   const [userProfileImage, setUserProfileImage] = useState('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196');
-  const [conversation, setConversation] = useState<Array<{role: 'user' | 'assistant', content: string}>>([
+  const [isListening, setIsListening] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
+  const [showFileUpload, setShowFileUpload] = useState(false);
+  const [conversation, setConversation] = useState<Array<{role: 'user' | 'assistant', content: string, files?: File[]}>>([
     {
       role: 'user',
       content: 'Write an email for leave.'

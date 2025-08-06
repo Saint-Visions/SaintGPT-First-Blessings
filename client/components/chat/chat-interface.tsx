@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import ProfilePictureUpload from '../profile/ProfilePictureUpload';
+import VoiceInteraction from '../voice/VoiceInteraction';
+import FileUpload from '../upload/FileUpload';
 
 interface ChatInterfaceProps {
   showHistory: boolean;

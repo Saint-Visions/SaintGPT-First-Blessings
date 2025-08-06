@@ -74,17 +74,44 @@ Sincerely,
   ];
 
   const handleSendMessage = () => {
-    if (message.trim()) {
-      setConversation([...conversation, { role: 'user', content: message }]);
+    if (message.trim() || uploadedFiles.length > 0) {
+      const newMessage = {
+        role: 'user' as const,
+        content: message,
+        files: uploadedFiles.length > 0 ? uploadedFiles : undefined
+      };
+
+      setConversation([...conversation, newMessage]);
       setMessage('');
+      setUploadedFiles([]);
+      setShowFileUpload(false);
+
       // Simulate assistant response
       setTimeout(() => {
-        setConversation(prev => [...prev, { 
-          role: 'assistant', 
-          content: 'This is a simulated response to your message.' 
+        const responseContent = uploadedFiles.length > 0
+          ? `I've received ${uploadedFiles.length} file(s): ${uploadedFiles.map(f => f.name).join(', ')}. ${message || 'How can I help you with these files?'}`
+          : 'This is a simulated response from SaintVisionAI with your Azure Agent integration.';
+
+        setConversation(prev => [...prev, {
+          role: 'assistant',
+          content: responseContent
         }]);
       }, 1000);
     }
+  };
+
+  const handleVoiceInput = (text: string) => {
+    setMessage(text);
+    setIsListening(false);
+  };
+
+  const handleSpeakText = (text: string) => {
+    setIsSpeaking(!!text);
+  };
+
+  const handleFileUpload = (files: File[]) => {
+    setUploadedFiles(prev => [...prev, ...files]);
+    setShowFileUpload(false);
   };
 
   return (

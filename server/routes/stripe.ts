@@ -44,7 +44,7 @@ export async function createCheckoutSession(req: Request, res: Response) {
       payment_method_types: ['card'],
       line_items: [
         {
-          price: process.env.STRIPE_PRICE_ID || 'price_saintgpt_unlimited_17', // Replace with your actual price ID
+          price: 'price_1RsabJFZsXxBWnjQ88YSpfqg', // SaintGPT Unlimited $17/mo
           quantity: 1,
         },
       ],

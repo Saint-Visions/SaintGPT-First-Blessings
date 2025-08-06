@@ -22,113 +22,114 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
   ];
 
   return (
-    <div className="min-h-screen bg-[#0F0F0F] border border-[rgba(255,240,156,0.66)] flex">
-      {/* Sidebar */}
-      <div className="w-[362px] bg-[#1E1E1E] flex flex-col">
-        {/* Sidebar Content */}
-        <div className="p-4">
-          {/* New Chat Button */}
-          <button className="w-full flex items-center gap-3 p-2 border border-[#464647] rounded hover:bg-white/5 transition-colors mb-4">
-            <div className="w-[14px] h-[14px] relative">
-              <div className="w-[14px] h-0 bg-white absolute top-[7px]"></div>
-              <div className="w-[13px] h-0 bg-white absolute left-[7px] top-0"></div>
-            </div>
-            <span className="text-white text-[16px] font-['Helvetica']">New Chat</span>
-          </button>
-
-          {/* Sidebar Toggle Button */}
-          <button 
-            onClick={onShowHistory}
-            className="w-[56px] h-[48px] border border-[#464647] rounded flex items-center justify-center hover:bg-white/5 transition-colors ml-auto mb-4"
-          >
-            <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M1.33325 6.78733C1.33325 4.46519 1.33325 3.30412 2.1143 2.58272C2.89535 1.86133 4.15243 1.86133 6.66658 1.86133H9.33325C11.8474 1.86133 13.1045 1.86133 13.8855 2.58272C14.6666 3.30412 14.6666 4.46519 14.6666 6.78733V8.01883C14.6666 10.341 14.6666 11.502 13.8855 12.2234C13.1045 12.9448 11.8474 12.9448 9.33325 12.9448H6.66658C4.15243 12.9448 2.89535 12.9448 2.1143 12.2234C1.33325 11.502 1.33325 10.341 1.33325 8.01883V6.78733Z" stroke="white" strokeWidth="1.5"/>
-              <path d="M10 12.9448L10 1.86132" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-            </svg>
-          </button>
+    <div className="w-full h-screen bg-[#0F0F0F] border border-[rgba(255,240,156,0.66)] flex flex-col">
+      {/* Top Header - Spans Full Width */}
+      <div className="h-[75px] bg-[#0F0F0F] flex items-center justify-between px-4">
+        {/* Left Side - Logo and Branding */}
+        <div className="flex items-center gap-4">
+          <div className="w-[52px] h-[53px] bg-[#57728E] border-2 border-[#FFF09C] rounded-lg flex items-center justify-center">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F2503f44ad962790d55eb29e67518f327bad33633"
+              alt="SaintVisionAI"
+              className="w-8 h-8 rounded"
+            />
+          </div>
+          <div>
+            <h1 className="text-white text-[20px] font-['Inter'] font-normal leading-6">SaintVisionAi-SaintGPT</h1>
+            <p className="text-[rgba(255,240,156,0.66)] text-[14px] font-['Karma'] font-normal leading-[16.8px]">Cookin' Knowledge</p>
+          </div>
         </div>
 
-        {/* Spacer */}
-        <div className="flex-1"></div>
-
-        {/* Bottom Section */}
-        <div className="p-4 space-y-2">
-          {/* Upgrade Button */}
-          <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
-            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="18" cy="12.8735" r="4" stroke="white" strokeWidth="1.5"/>
-              <path d="M11 26.8735V23.8735C11 21.6644 14.134 19.8735 18 19.8735C21.866 19.8735 25 21.6644 25 23.8735V26.8735" stroke="white" strokeWidth="1.5"/>
-            </svg>
-            <span className="text-white text-[16px] font-['Helvetica']">Upgrade to Enterprise</span>
-            <span className="ml-auto bg-[#A69E70] text-[#3A3A3B] text-[10px] font-bold px-1 py-0.5 rounded">NEW</span>
-          </button>
-          
-          {/* User Profile */}
-          <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
-            <div
-              className="w-9 h-9 border-[rgba(255,240,156,0.66)] border-2 rounded-lg bg-cover bg-center"
-              style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
-            ></div>
-            <span className="text-white text-[16px] font-['Helvetica']">The Thunderhunt</span>
-            <div className="ml-auto">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M6 6.21122C6.27614 6.21122 6.5 6.00446 6.5 5.74941C6.5 5.49436 6.27614 5.2876 6 5.2876C5.72386 5.2876 5.5 5.49436 5.5 5.74941C5.5 6.00446 5.72386 6.21122 6 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M9.5 6.21122C9.77614 6.21122 10 6.00446 10 5.74941C10 5.49436 9.77614 5.2876 9.5 5.2876C9.22386 5.2876 9 5.49436 9 5.74941C9 6.00446 9.22386 6.21122 9.5 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M2.5 6.21122C2.77614 6.21122 3 6.00446 3 5.74941C3 5.49436 2.77614 5.2876 2.5 5.2876C2.22386 5.2876 2 5.49436 2 5.74941C2.5 6.00446 2.72386 6.21122 2.5 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-          </button>
+        {/* Right Side - Model Selector */}
+        <div className="bg-[#E0E0E0] rounded-lg p-1 flex items-center">
+          <div className="bg-white rounded-lg px-4 py-2 text-black text-[13px] font-['Helvetica'] font-normal flex items-center gap-2">
+            <img
+              src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Faac7a72054f940588c6c4e3a88170f8a?format=webp&width=800"
+              alt="SaintGPT Icon"
+              className="w-4 h-4"
+            />
+            SaintGPT 4o
+          </div>
+          <div className="px-4 py-2 text-[#8C8C8C] text-[13px] font-['Helvetica'] font-normal">
+            SaintGPT 4.5
+          </div>
         </div>
       </div>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex flex-col">
-        {/* Header */}
-        <div className="h-[52px] border-b border-[#ACACB1] bg-[#0F0F0F] flex items-center justify-between px-4">
-          {/* Left side - Logo */}
-          <div className="flex items-center gap-4">
-            <div className="w-[52px] h-[53px] bg-[#57728E] border-2 border-[#FFF09C] rounded-lg flex items-center justify-center">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F2503f44ad962790d55eb29e67518f327bad33633"
-                alt="SaintVisionAI"
-                className="w-8 h-8 rounded"
-              />
-            </div>
-            <div>
-              <h1 className="text-white text-[20px] font-['Inter'] font-normal leading-6">SaintVisionAi-SaintGPT</h1>
-              <p className="text-[rgba(255,240,156,0.66)] text-[14px] font-['Karma'] font-normal leading-[16.8px]">Cookin' Knowledge</p>
-            </div>
+      {/* Main Content Area - Sidebar + Content */}
+      <div className="flex-1 flex">
+        {/* Sidebar */}
+        <div className="w-[362px] bg-[#1E1E1E] flex flex-col">
+          {/* New Chat Button */}
+          <div className="p-4">
+            <button className="w-[274px] flex items-center gap-3 p-2 border border-[#464647] rounded hover:bg-white/5 transition-colors">
+              <div className="w-[14px] h-[14px] relative">
+                <div className="w-[14px] h-0 bg-white absolute top-[7px]"></div>
+                <div className="w-[13px] h-0 bg-white absolute left-[7px] top-0"></div>
+              </div>
+              <span className="text-white text-[16px] font-['Helvetica']">New Chat</span>
+            </button>
+
+            {/* Sidebar Toggle Button */}
+            <button 
+              onClick={onShowHistory}
+              className="w-[56px] h-[48px] border border-[#464647] rounded flex items-center justify-center hover:bg-white/5 transition-colors ml-auto mt-4"
+            >
+              <svg width="16" height="15" viewBox="0 0 16 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1.33325 6.78733C1.33325 4.46519 1.33325 3.30412 2.1143 2.58272C2.89535 1.86133 4.15243 1.86133 6.66658 1.86133H9.33325C11.8474 1.86133 13.1045 1.86133 13.8855 2.58272C14.6666 3.30412 14.6666 4.46519 14.6666 6.78733V8.01883C14.6666 10.341 14.6666 11.502 13.8855 12.2234C13.1045 12.9448 11.8474 12.9448 9.33325 12.9448H6.66658C4.15243 12.9448 2.89535 12.9448 2.1143 12.2234C1.33325 11.502 1.33325 10.341 1.33325 8.01883V6.78733Z" stroke="white" strokeWidth="1.5"/>
+                <path d="M10 12.9448L10 1.86132" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+            </button>
           </div>
 
-          {/* Right side - Model Selector */}
-          <div className="bg-[#E0E0E0] rounded-lg p-1 flex items-center">
-            <div className="bg-white rounded-lg px-4 py-2 text-black text-[13px] font-['Helvetica'] font-normal flex items-center gap-2">
-              <img
-                src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Faac7a72054f940588c6c4e3a88170f8a?format=webp&width=800"
-                alt="SaintGPT Icon"
-                className="w-4 h-4"
-              />
-              SaintGPT 4o
-            </div>
-            <div className="px-4 py-2 text-[#8C8C8C] text-[13px] font-['Helvetica'] font-normal">
-              SaintGPT 4.5
-            </div>
+          {/* Spacer */}
+          <div className="flex-1"></div>
+
+          {/* Bottom Section */}
+          <div className="p-4 space-y-2">
+            {/* Upgrade Button */}
+            <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="12.8735" r="4" stroke="white" strokeWidth="1.5"/>
+                <path d="M11 26.8735V23.8735C11 21.6644 14.134 19.8735 18 19.8735C21.866 19.8735 25 21.6644 25 23.8735V26.8735" stroke="white" strokeWidth="1.5"/>
+              </svg>
+              <span className="text-white text-[16px] font-['Helvetica']">Upgrade to Enterprise</span>
+              <span className="ml-auto bg-[#A69E70] text-[#3A3A3B] text-[10px] font-bold px-1 py-0.5 rounded">NEW</span>
+            </button>
+            
+            {/* User Profile */}
+            <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
+              <div
+                className="w-9 h-9 border-[rgba(255,240,156,0.66)] border-2 rounded-lg bg-cover bg-center"
+                style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
+              ></div>
+              <span className="text-white text-[16px] font-['Helvetica']">The Thunderhunt</span>
+              <div className="ml-auto">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 6.21122C6.27614 6.21122 6.5 6.00446 6.5 5.74941C6.5 5.49436 6.27614 5.2876 6 5.2876C5.72386 5.2876 5.5 5.49436 5.5 5.74941C5.5 6.00446 5.72386 6.21122 6 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9.5 6.21122C9.77614 6.21122 10 6.00446 10 5.74941C10 5.49436 9.77614 5.2876 9.5 5.2876C9.22386 5.2876 9 5.49436 9 5.74941C9 6.00446 9.22386 6.21122 9.5 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2.5 6.21122C2.77614 6.21122 3 6.00446 3 5.74941C3 5.49436 2.77614 5.2876 2.5 5.2876C2.22386 5.2876 2 5.49436 2 5.74941C2.5 6.00446 2.72386 6.21122 2.5 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            </button>
           </div>
         </div>
 
-        {/* Main Content with Watermark */}
-        <div className="flex-1 relative flex flex-col">
-          {/* Cookin' Knowledge Watermark */}
+        {/* Main Content */}
+        <div className="flex-1 flex flex-col relative">
+          {/* Cookin' Knowledge Image - Large Centered */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="text-[221px] font-bold text-[rgba(255,240,156,0.2)] transform -rotate-12 select-none">
-              Cookin'
-            </div>
+            <img 
+              src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2Fc621389d771b43fabcde3de3f8d4b236?format=webp&width=800"
+              alt="Cookin' Knowledge"
+              className="w-[221px] h-[143px] opacity-80"
+            />
           </div>
 
-          {/* Content Area */}
-          <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-8">
+          {/* Content with prompt suggestions at bottom */}
+          <div className="relative z-10 flex-1 flex flex-col justify-end p-6">
             {/* Prompt Suggestions */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12 max-w-[731px] w-full">
+            <div className="grid grid-cols-2 gap-4 mb-8 max-w-[731px] mx-auto">
               {promptSuggestions.map((prompt, index) => (
                 <button
                   key={index}
@@ -147,12 +148,9 @@ export default function LandingPage({ onStartChat, onShowHistory }: LandingPageP
                 </button>
               ))}
             </div>
-          </div>
 
-          {/* Bottom Input and Footer */}
-          <div className="relative z-10 p-6">
-            <div className="max-w-[784px] mx-auto">
-              {/* Input Box */}
+            {/* Input Box */}
+            <div className="max-w-[784px] mx-auto w-full">
               <div className="relative mb-4">
                 <input
                   type="text"

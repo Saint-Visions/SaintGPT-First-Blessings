@@ -46,12 +46,12 @@ export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignPr
       className="fixed inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: "url('https://api.builder.io/api/v1/image/assets/TEMP/bd60cd585d4b5eefbf7562c8bdba38d990c9a1bb?width=3024')",
-        backgroundColor: 'lightgray',
+        backgroundColor: '#0F0F0F',
         zIndex: 1
       }}
     >
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/30 z-10"></div>
+      {/* Dark overlay for better contrast */}
+      <div className="absolute inset-0 bg-[#0F0F0F]/60 z-10"></div>
 
       {/* ChatGPT Icon - Top Right */}
       <div className="absolute top-9 right-4 md:right-8 lg:right-12 z-30">

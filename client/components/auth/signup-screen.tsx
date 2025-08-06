@@ -32,6 +32,7 @@ export default function SignupScreen({ onLogin, onSuccess }: SignupScreenProps) 
     setIsLoading(true);
     try {
       await signIn(provider);
+      onSuccess?.();
     } catch (error) {
       console.error("Error signing up:", error);
     } finally {

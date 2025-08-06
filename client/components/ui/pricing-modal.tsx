@@ -75,8 +75,8 @@ export default function PricingModal({ isOpen, onClose, onUpgrade }: PricingModa
           </button>
 
           {/* Premium Plan Button */}
-          <button 
-            onClick={onUpgrade}
+          <button
+            onClick={handleUpgrade}
             className="absolute left-[312px] top-12 w-[240px] h-8 bg-[#1ABC7A] text-black font-bold text-[10px] font-['Helvetica'] rounded flex items-center justify-center hover:bg-[#16a568] transition-colors"
           >
             Upgrade to Unlimited

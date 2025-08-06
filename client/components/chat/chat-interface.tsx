@@ -87,7 +87,7 @@ Sincerely,
           {/* SaintVision Header */}
           <div className="p-4 border-b border-[#3A3A3B]">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-[52px] h-[53px] bg-[#57728E] border-2 border-[#FFF09C] rounded-lg flex items-center justify-center">
+              <div className="w-[52px] h-[53px] rounded-lg flex items-center justify-center">
                 <img
                   src="https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F2503f44ad962790d55eb29e67518f327bad33633"
                   alt="SaintVisionAI"
@@ -172,7 +172,7 @@ Sincerely,
             
             <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
               <div
-                className="w-8 h-8 border-[#FFF09C] border-2 rounded-lg bg-[#57728E] bg-cover bg-center bg-no-repeat"
+                className="w-8 h-8 rounded-lg bg-cover bg-center bg-no-repeat"
                 style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
               ></div>
               <span className="text-white text-[16px] font-['Helvetica']">The Thunderhunt</span>
@@ -231,7 +231,7 @@ Sincerely,
                 <div className="w-9 h-9 flex-shrink-0 rounded-lg overflow-hidden">
                   {msg.role === 'user' ? (
                     <div
-                      className="w-full h-full bg-[#57728E] border-2 border-[#FFF09C] rounded-lg bg-cover bg-center bg-no-repeat"
+                      className="w-full h-full rounded-lg bg-cover bg-center bg-no-repeat"
                       style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
                     ></div>
                   ) : (

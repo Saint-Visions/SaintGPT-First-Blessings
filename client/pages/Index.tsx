@@ -20,14 +20,14 @@ export default function Index() {
       {currentScreen === 'login' && (
         <ExportedDesign
           onSignup={() => setCurrentScreen('signup')}
-          onSuccess={() => setCurrentScreen('history')}
+          onSuccess={() => setCurrentScreen('landing')}
         />
       )}
 
       {currentScreen === 'signup' && (
         <SignupScreen
           onLogin={() => setCurrentScreen('login')}
-          onSuccess={() => setCurrentScreen('history')}
+          onSuccess={() => setCurrentScreen('landing')}
         />
       )}
       

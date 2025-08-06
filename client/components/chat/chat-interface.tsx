@@ -172,13 +172,20 @@ Sincerely,
               <span className="ml-auto bg-[#A69E70] text-black text-[10px] font-bold px-1 py-0.5 rounded">NEW</span>
             </button>
             
-            <button className="w-full flex items-center gap-2 p-2 rounded hover:bg-white/5 transition-colors">
-              <div
-                className="w-8 h-8 rounded-lg bg-cover bg-center bg-no-repeat"
-                style={{backgroundImage: "url('https://cdn.builder.io/api/v1/image/assets%2F2c553a9d8cf24e6eae81a4a63962c5a4%2F1e8a746fd2a8c3db6032c32b68a1e8fcef585196')"}}
-              ></div>
+            <div className="w-full flex items-center gap-2 p-2 rounded">
+              <ProfilePictureUpload
+                currentImageUrl={userProfileImage}
+                onImageChange={setUserProfileImage}
+              />
               <span className="text-white text-[16px] font-['Helvetica']">The Thunderhunt</span>
-            </button>
+              <div className="ml-auto">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 6.21122C6.27614 6.21122 6.5 6.00446 6.5 5.74941C6.5 5.49436 6.27614 5.2876 6 5.2876C5.72386 5.2876 5.5 5.49436 5.5 5.74941C5.5 6.00446 5.72386 6.21122 6 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9.5 6.21122C9.77614 6.21122 10 6.00446 10 5.74941C10 5.49436 9.77614 5.2876 9.5 5.2876C9.22386 5.2876 9 5.49436 9 5.74941C9 6.00446 9.22386 6.21122 9.5 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2.5 6.21122C2.77614 6.21122 3 6.00446 3 5.74941C3 5.49436 2.77614 5.2876 2.5 5.2876C2.22386 5.2876 2 5.49436 2 5.74941C2.5 6.00446 2.72386 6.21122 2.5 6.21122Z" stroke="#8C8C8C" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
       )}

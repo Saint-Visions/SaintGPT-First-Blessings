@@ -8,8 +8,10 @@ interface ExportedDesignProps {
 
 export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignProps) {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { signIn, signInWithEmail } = useAuth();
+  const [error, setError] = useState("");
+  const { signIn, signInWithEmailAndPassword } = useAuth();
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

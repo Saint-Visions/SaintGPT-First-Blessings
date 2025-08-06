@@ -1,7 +1,12 @@
 import React, { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 
-export default function ExportedDesign() {
+interface ExportedDesignProps {
+  onSignup?: () => void;
+  onSuccess?: () => void;
+}
+
+export default function ExportedDesign({ onSignup, onSuccess }: ExportedDesignProps) {
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { signIn, signInWithEmail } = useAuth();
